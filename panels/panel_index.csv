@@ -1,0 +1,56 @@
+panel,group,module,title,provenance,primary_input
+Fig2A,graphs,graph_panels.py,Random features on a 100-node graph,Same-graph replot,graph_experiment.py
+Fig2B,graphs,graph_panels.py,Features after exploration,Same-graph replot,graph_experiment.py
+Fig2C,graphs,graph_panels.py,Total number of exploration episodes,Methods rerun,Fig2C_methods.csv
+Fig2D,graphs,graph_panels.py,Number of transitions per episode,Methods rerun,Fig2D_methods.csv
+Fig3A,recursive,recursive_panels.py,"A sparse graph with 1,000 nodes",Verified graph,Fig3A.csv
+Fig3B,recursive,recursive_panels.py,Performance during recursive self-improvement,Run records,Fig3B.csv
+Fig3C,recursive,recursive_panels.py,Sensitivity to memory capacity,Run records,Fig3C.csv
+Fig4B,context,context_panels.py,Twenty exploration episodes,PCA projection,episode_bank.csv
+Fig4C,context,context_panels.py,Cognitive map with all episodes,PCA projection,episode_bank.csv
+Fig4E,context,context_panels.py,Map in context A,PCA projection,episode_bank.csv
+Fig4F,context,context_panels.py,Map in context B,PCA projection,episode_bank.csv
+Fig4G,context,context_panels.py,Route in context A,Computed route,episode_bank.csv
+Fig4H,context,context_panels.py,Route in context B,Computed route,episode_bank.csv
+Fig4J,context,context_panels.py,Route from node 6 before blocking,Computed route,episode_bank.csv
+Fig4K,context,context_panels.py,Route after blocking node 11,Computed route,episode_bank.csv
+Fig5C,cost,cost_panels.py,Performance and cost on 100-state MDPs,Run records,paths_100_1.csv
+Fig5D,examples,examples_panels.py,Risk in the 12-state environment,Numerical example,examples_panels.py
+Fig5E,examples,examples_panels.py,Most frequent paths without gating,Simulation,successful_path_counts.csv
+Fig5F,examples,examples_panels.py,Most frequent paths with safety gating,Simulation,successful_path_counts.csv
+Fig6A,cost,cost_panels.py,Path length and effective MAC count,Run records,paths_1000_1.csv
+Fig6B,cost,cost_panels.py,Path length and floating-point operations,Run records,paths_1000_1.csv
+Fig6C,safety,safety_panels.py,Safety modulation and accident probability,Run records,modulation.csv
+Fig6D,safety,safety_panels.py,Removing support for the first action,Run records,removal.csv
+FigS1A,graphs,graph_panels.py,Directed graph,Graph reconstruction,directed_layout.csv
+FigS1B,graphs,graph_panels.py,Forward and reverse paths,Graph reconstruction,directed_layout.csv
+FigS1C,graphs,graph_panels.py,Training trajectories per node,Paired analysis,FigS1C_paired.csv
+FigS1D,graphs,graph_panels.py,Maximum number of states per trajectory,Paired analysis,FigS1D_paired.csv
+FigS2A,cost,cost_panels.py,Success rate and effective MAC count,Run records,paths_1000_1.csv
+FigS2B,cost,cost_panels.py,Success rate and floating-point operations,Run records,paths_1000_1.csv
+FigS3A,cost,cost_panels.py,Mean path length over ten rollouts,Run records,paths_1000_10.csv
+FigS3B,cost,cost_panels.py,Within-environment rollout variability,Run records,rollout_means.csv
+FigS4A,foraging,foraging_panels.py,Five random walks,Simulation,foraging_panels.py
+FigS4B,foraging,foraging_panels.py,Path to the first target,Recomputed counts,cooccurrence.npz
+FigS4C,foraging,foraging_panels.py,Continuation to a second target,Recomputed counts,cooccurrence.npz
+FigS4D,foraging,foraging_panels.py,Correlations with four targets,Recomputed counts,cooccurrence.npz
+FigS5A,topology,topology_panels.py,Erdős–Rényi graph,Run records,FigS5A.npz
+FigS5B,topology,topology_panels.py,Small-world graph,Run records,FigS5B.npz
+FigS5C,topology,topology_panels.py,Scale-free graph,Run records,FigS5C.npz
+FigS5D,topology,topology_panels.py,Communities,Run records,FigS5D.npz
+FigS5E,topology,topology_panels.py,Two-dimensional lattice,Run records,FigS5E.npz
+FigS5F,topology,topology_panels.py,Random tree,Run records,FigS5F.npz
+FigS5G,topology,topology_panels.py,Grid maze,Run records,FigS5G.npz
+FigS5H,topology,topology_panels.py,Barbell with a corridor,Run records,FigS5H.npz
+FigS6A,topology,topology_panels.py,Excess path length over Dijkstra,Run records,scaling_runs.csv
+FigS6B,topology,topology_panels.py,Navigation success rate,Run records,scaling_runs.csv
+FigS7A,maze,maze_panels.py,Exploration in Maze 1,Run records,panels_AB.npz
+FigS7B,maze,maze_panels.py,Place-cell responses to the red walk,Run records,panels_AB.npz
+FigS7C,maze,maze_panels.py,Navigation across twenty mazes,Run records,panel_C.npz
+FigS8,scaling,scaling_panels.py,Episodes needed to approach Dijkstra performance,Run records,curve_*.csv
+FigS9A,blocking,blocking_panels.py,ECM with all nodes open,Run records,draws.csv
+FigS9B,blocking,blocking_panels.py,SF-GPI with all nodes open,Run records,draws.csv
+FigS9C,blocking,blocking_panels.py,ECM with five blocked nodes,Run records,draws.csv
+FigS9D,blocking,blocking_panels.py,SF-GPI with five blocked nodes,Run records,draws.csv
+FigS9E,blocking,blocking_panels.py,ECM with ten blocked nodes,Run records,draws.csv
+FigS9F,blocking,blocking_panels.py,SF-GPI with ten blocked nodes,Run records,draws.csv
