@@ -17,7 +17,7 @@ Each of the 14 notebooks contains the code for one experiment or a set of relate
 | 5D–F | [Risk-sensitive routes](Figure5DEF.ipynb) | Base · CPU | 5 s |
 | 6C | [Safety modulation](Figure6C.ipynb) | Safety · CPU, Numba | 2 min 4 s |
 | 6D | [Removing first-action support](Figure6D.ipynb) | Safety · CPU, Numba | 2 min 9 s |
-| S1A–D | [Directed graphs](FigureS1.ipynb) | Base · CPU | 37 s |
+| S1A–D | [Directed graphs](FigureS1.ipynb) | Base · CPU | 20 s |
 | S4A–D | [Foraging with multiple targets](FigureS4.ipynb) | Base · CPU | 6 s |
 | S5A–H | [Eight graph topologies](FigureS5.ipynb) | GPU environment · CPU, Numba | 1 min 51 s |
 | S6A–B | [ECM and CML across graph sizes](FigureS6.ipynb) | GPU · PyTorch | 23 min 13 s |
@@ -93,7 +93,7 @@ Each run creates a new `outputs/<notebook name>/run-*/` directory. Panel subdire
 - Figure 4 retains five explicitly specified example walks. The routes are computed by voting.
 - In Figure 5D the simulation reaches 7.5% per-visit risk at state 8. The earlier illustration labelled the maximum as 1%. In S5C the original illustration shares 194 of 196 edges with the measured graph. The notebook draws the measured graph.
 - VI checkpoints count model sweeps. Standard TD-based SR, Q-learning and ECM checkpoints count episodes. The cost axes are analytical estimates evaluated at the simulated checkpoints. A binary ECM weight assignment uses no floating-point arithmetic.
-- S1C–D compare lengths on pairs reached by ECM within 64 moves. Read those curves alongside the success rates. S7C uses the first 100 evaluation pairs per maze. Its random fallback for a zero heading now has an explicit seed.
+- In S1C–D the horizontal Dijkstra reference averages over all reachable ordered pairs, while ECM lengths use pairs solved unaided within 64 moves. The tables also report success rates and shortest paths on the same solved pairs for direct comparisons. S7C uses the first 100 evaluation pairs per maze. Its random fallback for a zero heading now has an explicit seed.
 
 The [methods](METHODS.md) give the sampling protocols, seeds, failure penalties, denominators and uncertainty estimates. Device-specific random streams, floating-point ties and library versions can change individual trials. Each printed run directory contains the measurements for that execution.
 

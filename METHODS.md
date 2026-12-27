@@ -87,7 +87,9 @@ Each ordered pair of 32 nodes has a directed edge with probability 0.06. A and B
 
 C and D use graph seeds 16453–16462. C varies walks per start from 10 to 90 by tens and from 100 to 1,000 by hundreds, with at most eight states per walk. D varies the maximum from two to 20 states at 1,000 walks per start. For horizontal coordinate $x$ and graph seed $s$, the walk seed is $s+10007x$. Uniform walks stop at dead ends. Each walk with at least one transition votes for its initial action once per distinct state visited. The original tie sequence was unrecorded. A single random stream seeded at zero per panel samples among maximizing actions.
 
-Success is the fraction of initially reachable ordered pairs that ECM solves unaided within 64 transitions. ECM and shortest-path lengths use exactly the same successful pairs within each graph. An unsuccessful route contributes to the success denominator only.
+Success is the fraction of initially reachable ordered pairs that ECM solves unaided within 64 transitions. The ECM curve averages path lengths on the pairs solved within that limit. The horizontal Dijkstra reference uses all reachable ordered pairs of distinct nodes in each graph. These sets of reachable pairs are fixed across training conditions. For each graph we compute the mean shortest path length once and then give each graph equal weight. Across the ten graphs the reference is 3.8423 ± 0.2227 steps (mean ± sample SD).
+
+The tables retain both `dijkstra_all` (the plotted reference) and `dijkstra_reached` (the shortest paths for the same pairs solved by ECM). The `excess_pct` column uses the latter to compare like with like. For example, with 1,000 trajectories per node and a maximum of six states, ECM solves 95.8% of reachable pairs. On these pairs, ECM averages 3.920 steps and Dijkstra averages 3.685 steps, a difference of 6.39%.
 
 ## Figure S4 · Foraging
 
