@@ -1,5 +1,6 @@
-# CPU figure exports and Jupyter notebooks. Tested with CPython 3.10.18.
-# See panels/METHODS.md for separate environments for optional simulations.
+# CPython 3.10.18. Base environment for Figures 2, 3, 4, 5D-F, S1, S4 and S9.
+# For the Numba safety experiments see requirements-safety.txt.
+# For the Linux CUDA kernel and accelerated S5 see requirements-gpu.txt.
 numpy==2.2.6
 scipy==1.15.2
 pandas==2.3.3

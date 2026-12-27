@@ -1,16 +1,35 @@
 # Episodic Cognitive Map (ECM)
 
-How can an agent choose its next action for a new goal by recalling episodes of earlier exploration? This repository contains the simulations, numerical records and figure notebooks for *Contextual encoding of states and indices for episodic memories make goal-directed action selection flexible, transparent, and efficient* by Yukun Yang and Wolfgang Maass.
+How can an agent choose an action for a new goal by recalling earlier episodes? These experiments accompany *Contextual encoding of states and indices for episodic memories make goal-directed action selection flexible, transparent, and efficient* by Yukun Yang and Wolfgang Maass.
 
-**[Browse the 55 notebooks](panels/README.md#notebook-directory)** · [Experimental methods](panels/METHODS.md) · [Source data](Source_Data.zip) · [Panel index](panels/panel_index.csv)
+**[Start with Figure 4](Figure4.ipynb)** · [Methods and seeds](METHODS.md) · [Panel index](panel_index.csv) · [Source data](Source_Data.zip)
 
-Each notebook generates one experimental panel. The quickest way to see ECM in action is [Figure 4G](panels/Fig4G.ipynb), which computes a route from stored episodes and shows which actions received votes. [Figure 6A](panels/Fig6A.ipynb) illustrates how the paper compares computational cost across algorithms.
+Each of the 14 notebooks contains the code for one experiment or a set of related simulations. The 55 experimental panels are embedded as outputs. Open a notebook to inspect its plots, or choose **Restart Kernel and Run All Cells** to regenerate them. No project Python modules, prior results or other notebooks are required. The C++ and Triton kernels are included in the cells that use them.
 
-## Installation
+## Find an experiment
 
-The tested environment uses CPython 3.10.18 on macOS 15.6 with the versions in [requirements.txt](requirements.txt). The standard exports run on a CPU. Allow about 30 MB for extracted inputs and generated outputs in addition to the repository and Python environment. For a fresh install with prebuilt wheels, budget roughly 2–10 minutes, depending on the network and package cache. This is an estimate.
+| Panels | Notebook | Kernel and hardware | Elapsed time |
+| --- | --- | --- | ---: |
+| 2A–D | [Graph representations and navigation](Figure2.ipynb) | Base · CPU | 36 s |
+| 3A–C | [Recursive self-improvement](Figure3.ipynb) | Base · CPU, C++17 | 1 min 48 s |
+| 4B–C, E–H, J–K | [Context-dependent recall and detours](Figure4.ipynb) | Base · CPU | 5 s |
+| 5C, 6A–B, S2A–B, S3A–B | [Performance and computational cost](Figures5C_6AB_S2_S3.ipynb) | GPU · CUDA, Triton, Numba | 30 min 7 s |
+| 5D–F | [Risk-sensitive routes](Figure5DEF.ipynb) | Base · CPU | 5 s |
+| 6C | [Safety modulation](Figure6C.ipynb) | Safety · CPU, Numba | 2 min 4 s |
+| 6D | [Removing first-action support](Figure6D.ipynb) | Safety · CPU, Numba | 2 min 9 s |
+| S1A–D | [Directed graphs](FigureS1.ipynb) | Base · CPU | 37 s |
+| S4A–D | [Foraging with multiple targets](FigureS4.ipynb) | Base · CPU | 6 s |
+| S5A–H | [Eight graph topologies](FigureS5.ipynb) | GPU environment · CPU, Numba | 1 min 51 s |
+| S6A–B | [ECM and CML across graph sizes](FigureS6.ipynb) | GPU · PyTorch | 23 min 13 s |
+| S7A–C | [Continuous mazes](FigureS7.ipynb) | GPU · CPU and CUDA | 2 min 51 s |
+| S8 | [Episode count versus graph size](FigureS8.ipynb) | GPU · CUDA, GNU C++17 | 2 min 46 s |
+| S9A–F | [Transfer with blocked nodes](FigureS9.ipynb) | Base · CPU, C++17 | 4 min 13 s |
 
-From a terminal on macOS or Linux, run
+Times are rounded wall-clock measurements from full runs, including plotting. Some experiments ran concurrently. They are indicative only. The table excludes hand-drawn schematics, presentation annotations and the qualitative comparison table.
+
+## Install and run the demo
+
+The base environment was tested with CPython 3.10.18 on macOS 15.6. A Linux or macOS terminal, Python and Git are sufficient for the demo. Allow roughly 2–10 minutes for the base installation with prebuilt wheels, depending on download speed. You can also download and extract the repository ZIP from GitHub and start at the virtual environment step.
 
 ```bash
 git clone https://github.com/superrrpotato/Episodic-Cognitive-Map-ECM.git
@@ -19,50 +38,78 @@ python3.10 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m pip check
-python panels/verify.py
+python -m jupyterlab
 ```
 
-Alternatively, download the repository ZIP from **Code → Download ZIP**, extract it and start at the virtual environment step in the extracted directory. The verification command checks notebook structure, the panel index, input files and the archive checksum.
+Open [Figure4.ipynb](Figure4.ipynb) in JupyterLab with the base Python kernel and run all cells. The notebook builds the 20-episode memory bank, calculates every action vote and displays eight plots. No input download is needed. The expected routes are
 
-## Run a demo
-
-From the repository root, run
-
-```bash
-python panels/run_panels.py --plain Fig4G Fig6A
-```
-
-Look in `panels/outputs/Fig4G/` and `panels/outputs/Fig6A/`. Each contains a PDF, PNG and numerical CSV files.
-
-| Panel | Expected result |
+| Condition | Route |
 | --- | --- |
-| [4G](panels/Fig4G.ipynb) | In context A the route is 1 → 8 → 9 → 2. In `Fig4G_decisions.csv`, filter for `chosen = 1` to see the selected actions and their votes. |
-| [6A](panels/Fig6A.ipynb) | `Fig6A.csv` contains 750 records. For ECM at 10 million episodes the mean capped path length is 17.3073 steps across ten environments. The cost is 220 million effective multiply–accumulate operations under the paper’s counting convention. |
+| 4G, context A | 1 → 8 → 9 → 2 |
+| 4H, context B | 1 → 6 → 11 → 2 |
+| 4J, all nodes available | 6 → 11 → 2 |
+| 4K, node 11 blocked | 6 → 3 → 12 → 2 |
 
-The first run extracts the bundled data and may build a font cache. Figure 6A took about 12 seconds on first use and 1 second on subsequent runs in the test environment. All 55 exports took about 75 seconds sequentially. These CPU timings cover the default exports, including analysis of stored experiment records. Full simulations have separate runtimes and hardware requirements.
+Open `Fig4G/Fig4G_decisions.csv` in the printed run directory. Filter for `chosen = 1` to see the winning action at each step. For the first step, node 8 receives three votes and node 6 receives two.
 
-## Reproduce the figures
+## Run the remaining notebooks
 
-Open the [notebook directory](panels/README.md#notebook-directory) to select a panel. For interactive use, run `python -m jupyterlab panels`, open the corresponding notebook and choose **Run All Cells**. Each notebook works independently. To run every panel in separate Python processes, verify the numerical results and rebuild the source tables, use
+Start JupyterLab in the base environment. The two additional kernels below are separate environments. Register each on the machine where JupyterLab runs. The notebooks specify the matching kernel. Check the kernel name in JupyterLab before starting a full run. For GPU work, use a Linux machine with a compatible NVIDIA driver. Allow additional installation time for CUDA packages.
+
+### CPU simulations with compiled code
+
+Figures 3 and S9 compile their inline C++17 sources with `c++`. The macOS runs used Apple Clang 17.0.0. To select another compiler, set `CXX` before starting JupyterLab. Set `RSI_WORKERS` or `BLOCKING_WORKERS` to limit parallel jobs. S9 needs a little-endian machine and at least 3 GB of free storage per run.
+
+For 6C and 6D, the safety environment used CPython 3.12.16 on macOS with four Numba threads. Register the kernel from the repository root in another terminal.
 
 ```bash
-python panels/run_panels.py --plain
-python panels/verify.py --outputs
-python panels/build_source_data.py
+python3.12 -m venv .venv-safety
+.venv-safety/bin/python -m pip install -r requirements-safety.txt
+.venv-safety/bin/python -m pip check
+.venv-safety/bin/python -m ipykernel install --user --name ecm-safety --display-name "ECM safety"
 ```
 
-Omit `--plain` to run with Jupyter kernels. Repeated runs overwrite the selected panels’ generated files. The final command regenerates `Source_Data.zip` from the default exports and supporting records.
+### CUDA and accelerated graph simulations
 
-Some notebooks simulate an experiment directly. Others use stored trials so the plots can be reproduced without repeating expensive training. The [index](panels/panel_index.csv) identifies each input and implementation. The [methods guide](panels/METHODS.md) covers seeds, units, uncertainty, optional simulation commands and additional environments, including C++17 and CUDA where needed. Manually drawn schematics and the qualitative comparison table are outside the notebook set.
+The Linux runs used CPython 3.10.20, an NVIDIA A40 per GPU job, the CUDA 12.8 build of PyTorch and GNU C++ 14.2.0. S5 uses the same packages but runs on CPU. S8 needs a C++17 compiler and several GB of host and device memory. For S8 allow at least 16 GB of system memory and 12 GB of GPU memory. Larger batches or concurrent runs can require more.
 
-## Data and interpretation
+```bash
+python3.10 -m venv .venv-gpu
+.venv-gpu/bin/python -m pip install torch==2.11.0+cu128 --index-url https://download.pytorch.org/whl/cu128
+.venv-gpu/bin/python -m pip install -r requirements-gpu.txt
+.venv-gpu/bin/python -m pip check
+.venv-gpu/bin/python -m ipykernel install --user --name ecm-gpu --display-name "ECM GPU"
+```
 
-[Source_Data.zip](Source_Data.zip) contains a CSV for each of Figures 2–6 and S1–S9, with identifiers for panels and supporting tables. [resources.zip](panels/resources.zip) contains the inputs, trial records and supporting simulation programs. The standard exports run offline after installation. No external dataset download is needed.
+The [benchmark](Figures5C_6AB_S2_S3.ipynb) runs all four settings by default, including ten million exploration episodes per environment for the largest ECM and SR sweeps. To test its implementation quickly, set `COST_RUNS = ("demo",)` in the configuration cell and run all cells. The 12-state check took about three seconds and produced eight observations. The demo skips the paper panels. Restore the default tuple to reproduce them.
 
-- **Figure 2** uses one connected graph for all four panels. The two projections are seeded reconstructions. The performance sweeps follow the manuscript Methods and use the exact mean shortest path length of 4.77576 steps, rounded here for display.
-- **Figure S1** compares path lengths on the pairs solved by ECM within 64 moves. Interpret these conditional means together with the success rates in the summary tables.
-- **Figures 5D and S5C** have differences between the original illustrations and simulation inputs. The [panel notes](panels/README.md#interpretation-notes) identify the affected values and which records the code uses.
+## Outputs and interpretation
 
-## Citation and license
+Each run creates a new `outputs/<notebook name>/run-*/` directory. Panel subdirectories contain a vector PDF, a PNG and one or more CSV files. The `data/` directory holds intermediate records when needed. Rerunning leaves earlier directories intact. To reclaim space, remove only run directories you no longer need.
 
-Use [CITATION.cff](CITATION.cff) for the software citation. Record the exact revision with `git rev-parse HEAD` when reporting results. The software is distributed under the [MIT License](LICENSE). Third-party software retains its own terms. For questions or reproducibility issues, [open an issue](https://github.com/superrrpotato/Episodic-Cognitive-Map-ECM/issues) with the panel ID, revision, Python version and command you ran.
+[Source_Data.zip](Source_Data.zip) is a separate export from the executed notebooks. It contains a guide and one CSV per figure for Figures 2–6 and S1–S9. Filter `panel_id` for the panel and `table_id` for the measurement or supporting table. The notebooks never read this archive. There are no external experimental datasets.
+
+- Figure 2 uses one connected graph for all four panels. Seven links joining components were inferred from the earlier curves because the original choices were unrecorded. C and D use the Methods settings and the unshifted shortest-path mean of 4.77576.
+- Figure 4 retains five explicitly specified example walks. The routes are computed by voting.
+- In Figure 5D the simulation reaches 7.5% per-visit risk at state 8. The earlier illustration labelled the maximum as 1%. In S5C the original illustration shares 194 of 196 edges with the measured graph. The notebook draws the measured graph.
+- VI checkpoints count model sweeps. Standard TD-based SR, Q-learning and ECM checkpoints count episodes. The cost axes are analytical estimates evaluated at the simulated checkpoints. A binary ECM weight assignment uses no floating-point arithmetic.
+- S1C–D compare lengths on pairs reached by ECM within 64 moves. Read those curves alongside the success rates. S7C uses the first 100 evaluation pairs per maze. Its random fallback for a zero heading now has an explicit seed.
+
+The [methods](METHODS.md) give the sampling protocols, seeds, failure penalties, denominators and uncertainty estimates. Device-specific random streams, floating-point ties and library versions can change individual trials. Each printed run directory contains the measurements for that execution.
+
+### Comparison with the manuscript
+
+The plots and source data in this revision were generated together. The following differences refer to the earlier numerical results, using the same settings and comparing means at matching checkpoints or graph sizes. The values in the notebooks have no post hoc curve shifts.
+
+| Panels | Comparison |
+| --- | --- |
+| 5C, 6A–B | The largest change in mean capped length was 0.1113 steps for 100 states and 0.1455 steps for 1,000 states. For 6A–B, all four final means changed by less than 0.006 steps. |
+| S2A–B | Mean success changed by at most 0.277 percentage points. |
+| S3A–B | The largest change in mean length was 0.2872 steps. The largest change in mean within-environment SD was 0.0045 steps. The ten rollout means in B reproduce the corresponding mean in A to within 3 × 10⁻¹⁴ steps for all 720 records. |
+| S6A–B | ECM results matched. CML means changed by up to 2.222 percentage points in excess length and 0.166 percentage points in success. |
+| S7C | Both runs solved 1,979 of 2,000 pairs. The mean ECM length on successful trials changed from 4.4526 to 4.4464. |
+| S9 | ECM results matched. The largest change in the mean SF-GPI length was less than 0.00011 steps. |
+
+## Cite and report issues
+
+See [CITATION.cff](CITATION.cff) for the software citation and the [MIT license](LICENSE) for reuse. Third-party packages retain their own licenses. Record the exact revision with `git rev-parse HEAD`. When [reporting an issue](https://github.com/superrrpotato/Episodic-Cognitive-Map-ECM/issues), include the notebook name, revision, Python and package versions, hardware and the first failing cell.

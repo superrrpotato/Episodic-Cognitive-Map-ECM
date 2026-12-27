@@ -1,0 +1,145 @@
+# Experimental methods
+
+Each notebook generates its own environments, observations and plotted quantities. The scope is the experimental panels. Hand-drawn schematics and the page layout of the manuscript are outside the simulations. Node locations in a projection or graph drawing have no effect on navigation.
+
+## Definitions and interpretation
+
+A walk of length $L$ has $L$ transitions and $L+1$ visited states, including repeats. S1 labels length in states and S7 uses sampled positions. An ordered test pair has distinct start and goal states. A step is one attempted transition. Except where stated, averages across environments weight each environment equally, and bands show one sample standard deviation (SD) across environment means. Path lengths that include a failure penalty and lengths conditional on success answer different questions. The scoring rule for each experiment is given below.
+
+In the undirected graph experiments, the Episodic Cognitive Map (ECM) assigns each state a feature for every episode. Binary features indicate whether the episode visited the state. For an episode-by-state matrix $E$, the entry $(v,g)$ of $E^\top E$ counts episodes containing both destination $v$ and goal $g$. The planner scores candidate destinations using these entries. Directed and stochastic environments use action votes. The precise association between actions and visited states differs across experiments.
+
+Repeat and setting indices are zero-based. The 12-state demonstrations use one-based node labels. Random draws, graph adjacency order, projection axes and floating-point tie decisions can depend on the numerical libraries and hardware.
+
+## Figure 2 · Graph representations and navigation
+
+All four panels use an undirected Erdős–Rényi graph with 100 nodes, edge probability 0.03 and seed 42. The draw has 138 edges in eight components. The original bridge choices were unrecorded. The reconstruction uses seven edges inferred by comparing candidate graphs with the earlier performance curves. In zero-based labels these are (47, 8), (8, 41), (41, 46), (46, 53), (53, 71), (71, 85) and (85, 89). The resulting graph has 145 edges and diameter 15. The shortest-path mean over all 9,900 ordered pairs is 47,280/9,900 steps.
+
+**A–B.** The original layout draws were unavailable. The seeded illustrations use 1,000 independent Gaussian features per node in A and 1,000 uniform random walks of 16 transitions, ten per start, in B. Both use seed 42. The first three principal component scores for each node are normalized to unit radius.
+
+**C–D.** Each setting uses ten sets of walks on this graph. Starts are balanced and each step samples a neighbor uniformly. The indices $r$ and $j$ denote repeat and setting in the order shown.
+
+| Panel | Walks per start | Transitions per walk | Walk seed |
+| --- | --- | --- | --- |
+| C | 1, 2, 5, 10, 20, 50, 100, 200, 500, 1,000 | 16 | `42 + 1000*r + j` |
+| D | 100 | 2 through 25 | `42 + 123*r + j` |
+
+Binary and graded ECM share the same walks. Graded ECM takes the maximum Gaussian weight across visits to each node in an episode, with peak 1 at $L/2$ and SD $L/4$. The planner takes an adjacent goal directly and otherwise chooses the highest-scoring unused directed edge, resolving ties by adjacency order. Exhausting the available actions or failing to arrive within 32 steps costs 15 steps. Each repeat averages all ordered pairs. Bands span one population SD across repeats. The Dijkstra line uses the shortest-path mean without an offset.
+
+## Figure 3 · Recursive self-improvement
+
+Each graph seed $s$ from 110 to 119 generates a 1,000-node Erdős–Rényi graph with edge probability 0.002. One random edge joins each additional component to the growing first component. A shows the first graph with a uniform disk layout seeded at 597. Each graph has 1,000 fixed test pairs sampled with replacement using seed $s-37$. The test tie seeds come from a stream seeded at $900000+s-37$. Training excludes both orientations of these pairs when sampling goals. Task and replacement streams use `50011 + (s - 50)*1009` and `s + 12345`.
+
+The initial memory pool contains uniform random walks starting in shuffled blocks of all nodes. A walk ends at its sampled goal or after 27 transitions. Each memory records the distinct visited nodes. At pool capacity, the baseline freezes. Recursive self-improvement (RSI) generates practice trajectories until the total reaches one million episodes. Practice stops on reaching the goal, visiting 18 distinct nodes or taking 27 steps. A proposal replaces a uniformly sampled memory only if it increases the number of distinct unordered node pairs covered by the pool.
+
+Let $d$ be the number of memories containing the goal, with a minimum of one. Practice retains each supporting vote with probability $1/d$. Scores divide the retained counts by $d$, subtract 0.05 for revisits and add uniform tie noise below $10^{-6}$. The goal has priority. Tests use all votes, with a 27-step limit and failure cost 28.
+
+B uses 100,000 slots with evaluations every 500 episodes during initial exploration and every 10,000 during practice. C compares the filled and final pools at 1,000, 2,000, 5,000, 10,000, 20,000, 50,000 and 100,000 slots. Controls at 10,000 and 100,000 slots either accept every proposal or suppress practice votes. The shortest-path reference uses the same test pairs.
+
+## Figure 4 · Context and blocked states
+
+The 12-node example uses 20 walks of four distinct states. The sampler uses seed 1. The demonstration swaps two walks and specifies five walks explicitly. Repeated walks remain separate memories. The random-feature view in B uses the eighth 20 × 12 Gaussian draw from NumPy `RandomState(0)`, inferred from the original drawing. C uses all binary features. The three-dimensional projections follow Figure 2.
+
+E and G retain the ten context A episodes. F and H retain the ten context B episodes. G and H navigate from 1 to 2. J and K navigate from 6 to 2 with all 20 memories or the 11 that omit node 11, respectively. In K the projection retains the zero feature column of the blocked state and the drawing omits that state and its edges. Ties follow the listed action order.
+
+## Figures 5C, 6A–B, S2 and S3 · Performance and computational cost
+
+Each random Markov decision process (MDP) has two distinct non-self outcomes per state and action, with probabilities drawn from a Dirichlet distribution with parameters (0.8, 0.8). Action 0 includes a directed cycle through every state. Ten MDPs are generated per setting. The algorithm seed equals the corresponding stream seed plus 100 for value iteration (VI), 1,000 for successor representation (SR), 2,000 for Q-learning or 3,000 for ECM.
+
+| Panels | States | Actions | MDP seeds | Stream seeds | Rollouts per pair | Maximum episodes for ECM / SR / Q-learning |
+| --- | ---: | ---: | --- | --- | ---: | --- |
+| 5C | 100 | 2 | 100000–100009 | 500000–500009 | 1 | 500,000 / 500,000 / 500,000 |
+| 6A–B, S2 | 1,000 | 3 | 300000–300009 | 700000–700009 | 1 | 10 million / 10 million / 100,000 |
+| S3 | 1,000 | 3 | 300000–300009 | 700000–700009 | 10 | 10 million / 1 million / 100,000 |
+
+VI starts from zero values and performs all-goal Bellman sweeps using the supplied probabilities, unit step cost and zero cost at the goal. Checkpoints are sweeps 1–20, 30, 50, 100 and 200. Only episode-based methods have episode markers. They sample uniform starts and actions for 20 transitions, with checkpoints at 1, 2 and 5 times successive powers of ten starting at 10 episodes.
+
+- **SR** applies sequential temporal-difference updates to the current state's entire row with learning rate 0.1 and discount 0.95. At evaluation it estimates action-dependent transitions from counts, assigns uniform probabilities to unobserved rows and maximizes expected successor occupancy of the goal.
+- **Q-learning** updates the costs for all goals at each transition with learning rate 0.1 and discount 1. It selects the action of minimum estimated cost.
+- **ECM** records whether state $s$ occurs before goal $g$ anywhere in an episode. Each qualifying pair receives the episode's action counts at $s$ once, even if the pair occurs repeatedly. The highest vote total determines the action.
+
+For $N$ states, $A$ actions, $k=2$ outcomes and $L=20$ transitions, the horizontal axes report leading-order computational estimates.
+
+| Method | Unit | Effective multiply–accumulate equivalents | Floating-point operations |
+| --- | --- | ---: | ---: |
+| ECM | Episode | $L+2$ | 0 |
+| VI | All-goal sweep | $N^2Ak$ | $2N^2Ak$ |
+| SR | Episode | $2LN$ | $4LN$ |
+| Q-learning | Episode | $2LN$ | $5LN$ |
+
+The ECM convention assigns one effective MAC-equivalent to each of up to $L+1$ state writes and one additional weight write. Setting a weight to one requires no floating-point arithmetic. The simulator uses arithmetic to aggregate ECM votes and dense multiplication for VI. The estimates describe binary storage and sparse sweeps, respectively. They exclude policy extraction, evaluation and simulator overhead. They do not measure elapsed time or memory traffic.
+
+Every checkpoint tests all ordered pairs. First arrival by step 100 counts as success. Timeouts contribute 100 steps. Figures 5C, 6A–B and S3A show mean capped length. S2 shows success. S3 uses evaluation seed `100*MDP_seed + checkpoint_index`. In S3B each rollout index gives one mean over 999,000 pairs within each MDP. The band around zero has half-width equal to the average across MDPs of the sample SD of those ten means.
+
+## Figures 5D–F, 6C and 6D · Risk and memory interventions
+
+For per-visit risk $p(s)$, an episode's accident probability is $R=1-\prod_t(1-p(s_t))$, including the initial state, repeated visits and the last state. Safety gating weights votes by $\exp(-\beta R)$.
+
+**5D–F.** The fixed 12-state model has two actions per state and two outcomes per action. D shows the actual risk scale up to 7.5% at state 8. The original drawing labeled the upper end as 1%. Seed 58 generates 5,000 walks of seven transitions. Each qualifying walk contributes the action at the first occurrence of the current state preceding the goal. E uses equal votes and F uses $\beta=20$. Each policy receives 5,000 trials from state 1 to 3 with seed 123 and a 20-step limit. The four most frequent successful routes are percentages of all trials.
+
+**6C–D.** Each panel uses ten 1,000-state MDPs with three actions and the two-outcome construction above. Each 20-transition walk votes for its initial action at its start state once per distinct goal visited. Ties use fixed action priorities. One rollout per ordered pair uses seed `s + 8000000` for graph seed $s$, with matched transition draws across conditions. The horizon and failure cost are both 100.
+
+- **6C** uses seeds 60000–60009 and one million walks per MDP. Calibration with unweighted votes and seed `s + 9000000` assigns 0.3% risk to the most visited state. A permutation from `[s, 20260912, 7]` selects 49 other states with 0.001% risk each. The 13 values of $\beta$ are 0, 100, 300, 1,000, 3,000, 10,000, 30,000, 100,000, 200,000, 300,000, 500,000, 750,000 and 1,000,000. Subtracting the minimum episode risk for each pair before exponentiation preserves action rankings. Path risk is accumulated through arrival or timeout. Accidents do not terminate navigation.
+- **6D** uses seeds 59700–59709 and ten batches of one million walks per MDP. From 0% to 100% in 0.1 percentage point increments, the intervention removes the specified fraction of votes supporting the winning first action, rounded down. The vote margin and tie priority determine the switching threshold. Two trajectories per pair suffice, one for each possible first action. The full policy resumes after step one, including on returns to the start.
+
+## Figure S1 · Directed graphs
+
+Each ordered pair of 32 nodes has a directed edge with probability 0.06. A and B use seed 16453. The drawing applies t-SNE to 10,000 independent Gaussian features per node, with randomized principal component initialization, seed 42, perplexity 15 and learning rate 500. B highlights shortest paths from 3 to 15 and from 15 to 3.
+
+C and D use graph seeds 16453–16462. C varies walks per start from 10 to 90 by tens and from 100 to 1,000 by hundreds, with at most eight states per walk. D varies the maximum from two to 20 states at 1,000 walks per start. For horizontal coordinate $x$ and graph seed $s$, the walk seed is $s+10007x$. Uniform walks stop at dead ends. Each walk with at least one transition votes for its initial action once per distinct state visited. The original tie sequence was unrecorded. A single random stream seeded at zero per panel samples among maximizing actions.
+
+Success is the fraction of initially reachable ordered pairs that ECM solves unaided within 64 transitions. ECM and shortest-path lengths use exactly the same successful pairs within each graph. An unsuccessful route contributes to the success denominator only.
+
+## Figure S4 · Foraging
+
+Five example walks use seed 42. A separate set of 100,000 walks uses seed 0. Each walk starts uniformly on a reflecting 50 × 50 grid and samples 500 moves in eight directions. Each site scores one point per walk visiting both that site and any active target. From (24, 24), the planner chooses the highest-scoring unvisited neighbor. Targets in zero-based row and column coordinates are (39, 16), (32, 39), (9, 32) and (15, 9). The first target reached is removed before the second leg. D shows the natural logarithm of the four-target scores.
+
+## Figure S5 · Graph topology
+
+Each graph has 100 nodes. Graph seeds 0–4 give five runs per topology. The drawings use the measured seed-zero graphs. The original S5C illustration used a different version of the preferential attachment generator and differs slightly from the measured graph.
+
+| Panel | Graph construction |
+| --- | --- |
+| A | Erdős–Rényi with edge probability 0.03 |
+| B | Connected Watts–Strogatz with four neighbors and rewiring probability 0.1 |
+| C | Barabási–Albert with two attachments per new node |
+| D | Five groups of 20 with edge probabilities 0.3 within groups and 0.003 between groups |
+| E | 10 × 10 square lattice |
+| F | Uniform random labeled tree |
+| G | Minimum spanning tree of a 10 × 10 lattice with independent uniform edge weights |
+| H | Two 20-node cliques joined by a corridor of 60 internal nodes |
+
+A and D join consecutive components by one random edge. E and H permute labels across seeds. At each setting, 1,000 walks per start have lengths drawn uniformly from one to the graph diameter multiplied by 1, 2, 3, 4, 6 or 8. Lengths use seed $2000+s$ and moves use $1000+s$. Walks choose uniformly among unvisited neighbors when possible. Otherwise, each earlier use of a directed edge halves its sampling weight.
+
+The planner prioritizes an adjacent goal and halves each action's score per earlier use, breaking ties by fewer uses and then neighbor order. All 9,900 ordered pairs are tested per graph. Failure to reach the goal within 100 steps costs 101. For each topology the smallest multiplier attaining the lowest mean cost over these same graphs and pairs is selected. Histograms show the pairwise ECM-to-shortest length ratio at that setting. The reported excess compares the two overall means.
+
+## Figure S6 · Graph size
+
+ECM and the Cognitive Map Learner (CML) share graphs of 10, 20, 50, 100, 200, 500 and 1,000 nodes, with seeds $s=0$ through 9. Each node on a directed ring adds a random target with probability 0.5 before symmetrization. Training streams use `[s, N, 0, 0]` for CML and `[s, N, 1, 10]` for ECM. Both use uniform random walks.
+
+CML uses 1,000-dimensional vectors and one 31-transition walk per update. State vectors $Q$ have standard normal initialization. Transition vectors $V$ and action weights $W$ have Gaussian initialization with SD 0.1, using seed $s$. Learning rates for $Q,V,W$ are 0.1, 0.01 and 0.01. For displacement $\Delta=Q_g-Q_x$ from state $x$ to goal $g$, CML selects the highest positive score in $W\Delta$ among unused actions. If none qualifies, it maximizes $V^\top\Delta$ over available actions. ECM uses walks of one graph diameter, excludes used directed actions and takes an adjacent goal directly.
+
+Checkpoints target $20\times1.25^j$ visits per node. After 500 visits per node on average, training stops when the mean successful length changes by less than 1% and the success fraction by less than 0.002 compared with three checkpoints earlier, or at the first checkpoint reaching 50,000 visits per node. Seed $10000+s$ supplies 2,000 monitoring and 20,000 final pairs sampled with replacement, using all pairs when the population is smaller. Each trial allows $N$ steps. A shows percentage excess of mean length over the shortest-path mean on each method's successful pairs. B reports success on all tested pairs.
+
+## Figure S7 · Continuous navigation
+
+The arena has side length five. Maze index $m=0$ uses ten fixed walls. For $m=1$ through 19, depth-first search generates a spanning tree on a 5 × 5 grid with seed $m$. Remaining interior walls are removed independently with probability 0.15, 0.30 or 0.45 for $m$ modulo three equal to 0, 1 or 2.
+
+A 100 × 100 grid gives 10,000 walks per maze, each of 400 positions. Walks use seed $m$, step size 0.1 and Gaussian heading increments with SD 0.3 radians. Blocked moves trigger direction resampling. The 1,000 place-cell centers use seed $m+1$. The response at distance $d$ is $\exp(-d/0.15)$, set to zero below 0.1 or when a wall occludes the center. A shows walks 1515, 8590, 8515, 5050 and 1555 in the first maze. B shows peak responses along walk 5050. A–B use CPU draws. C uses a separate simulation whose random draws can vary with device.
+
+For C, each window of 50, 100, 200 or 400 positions gives one vector of maximum responses. Windows overlap by half their length. The sum of vector outer products defines the memory matrix. The planner follows the normalized gradient of log utility with readout scale 1, heading momentum 0.5 and step size 0.1. It rotates to find feasible steps and takes a clear path to the goal when available. The original random stream for the zero-heading fallback was unrecorded. A separate stream with seed $m$ resolves this case. Clearance is 0.15, arrival tolerance 0.1 and the limit 400 steps.
+
+Seed $5000+m$ selects 200 pairs of free positions at least 1.5 units apart. The panel summarizes the first 100 per maze. Both length means use ECM successes. Dijkstra's algorithm uses a visibility graph over the endpoints and corners of expanded walls. The example uses the first pair whose direct path is obstructed.
+
+## Figure S8 · Episodes to reach the navigation criterion
+
+For each $N$ in 100, 200, 500, 1,000, 2,000, 5,000 and 10,000, ten Erdős–Rényi graphs have edge probability $2/N$ and seeds $s=1000N+90+i$ for $i=0$ through 9. Each component joins the growing first component with one random edge. Each graph has 1,000 fixed ordered test pairs sampled with replacement. Walks use seed $s+9000000$, shuffled blocks of starts and goals excluding test pairs in either orientation. Each walk stops at its goal or after $\lceil\sqrt{N}\rceil$ transitions. Every walk contributes its binary outer product, with no memory replacement.
+
+Evaluation uses the normalized votes and revisit penalty of Figure 3 with fixed tie noise seeded at $20261221+N$. A failure at 100 steps costs 101. Checkpoints grow approximately geometrically by a factor of 1.1 with additional fixed checkpoints. The statistic is the first observed checkpoint up to $5N^2$ episodes with mean cost at most 1.10 times the mean shortest distance. The plotted mean and 95% percentile bootstrap interval condition on graphs that reach this criterion. Missing crossings remain missing. Seed 597 supplies 10,000 bootstrap resamples per size, preserving the draw order of the three length rules. The plot uses only the square-root rule.
+
+## Figure S9 · Transfer under changing risks and blocked nodes
+
+Ten 100-state MDPs have two actions, two outcomes per action and the transition construction used in Figure 5C. For environment $i=0$ through 9, seeds $300000+i$ and $700000+i$ generate the model and five million shared walks of 20 transitions. Child streams of `[5971221, i]` generate risk maps and tie priorities. Four training and five test maps each assign one state risk 0.003 and four states risk 0.00001 per visit. Each test draw $j$ blocks the first 0, 5 or 10 states in a permutation seeded at $970000+5i+j$. The test hazards lie outside these ten states. Entering a blocked state consumes a step and leaves the agent in place.
+
+ECM excludes memories containing blocked states and uses the first-action votes and safety weights of Figure 6C. Successor features with generalized policy improvement (SF-GPI) use a neutral unit cost and four training costs $1+10000p(s')$. For each goal, 32,768 Q-learning sweeps produce five source policies. Each frozen policy receives 8,192 TD(0) sweeps on next-state indicators. The Q-learning rates are 0.15, 0.045 and 0.01 for the first quarter, second quarter and second half. TD(0) uses 0.15 for the first quarter and 0.04 thereafter. Both stages average every sixteenth estimate in the second half. At transfer, SF-GPI minimizes predicted cost across actions and policies under $1+\lambda p(s')$. Its study-specific one-step correction replaces blocked outcomes in the observed transitions with the current state before consulting the frozen features. The $\lambda$ grid supplements the Figure 6C grid with 10 and 30.
+
+Probability propagation over reachable ordered pairs of open states yields expected path length capped at 100 transitions, accident probability and success probability. The curves show length and accident probability. The tables also report success. Five draws are averaged within each MDP. A–B, C–D and E–F show zero, five and ten blocked nodes, respectively, with ECM first in each pair.

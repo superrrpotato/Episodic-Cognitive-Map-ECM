@@ -1,0 +1,56 @@
+panel,title,notebook,environment,source_data_table,panel_csv
+Fig2A,Random features on a 100-node graph,Figure2.ipynb,base,Figure_2.csv,Fig2A/Fig2A.csv
+Fig2B,Features after exploration,Figure2.ipynb,base,Figure_2.csv,Fig2B/Fig2B.csv
+Fig2C,Total number of exploration episodes,Figure2.ipynb,base,Figure_2.csv,Fig2C/Fig2C.csv
+Fig2D,Number of transitions per episode,Figure2.ipynb,base,Figure_2.csv,Fig2D/Fig2D.csv
+Fig3A,"A sparse graph with 1,000 nodes",Figure3.ipynb,base,Figure_3.csv,Fig3A/Fig3A.csv
+Fig3B,Performance during recursive self-improvement,Figure3.ipynb,base,Figure_3.csv,Fig3B/Fig3B.csv
+Fig3C,Sensitivity to memory capacity,Figure3.ipynb,base,Figure_3.csv,Fig3C/Fig3C.csv
+Fig4B,Twenty exploration episodes,Figure4.ipynb,base,Figure_4.csv,Fig4B/Fig4B.csv
+Fig4C,Cognitive map with all episodes,Figure4.ipynb,base,Figure_4.csv,Fig4C/Fig4C.csv
+Fig4E,Map in context A,Figure4.ipynb,base,Figure_4.csv,Fig4E/Fig4E.csv
+Fig4F,Map in context B,Figure4.ipynb,base,Figure_4.csv,Fig4F/Fig4F.csv
+Fig4G,Route in context A,Figure4.ipynb,base,Figure_4.csv,Fig4G/Fig4G.csv
+Fig4H,Route in context B,Figure4.ipynb,base,Figure_4.csv,Fig4H/Fig4H.csv
+Fig4J,Route from node 6 before blocking,Figure4.ipynb,base,Figure_4.csv,Fig4J/Fig4J.csv
+Fig4K,Route after blocking node 11,Figure4.ipynb,base,Figure_4.csv,Fig4K/Fig4K.csv
+Fig5C,Performance and cost on 100-state MDPs,Figures5C_6AB_S2_S3.ipynb,gpu,Figure_5.csv,Fig5C/Fig5C.csv
+Fig5D,Risk in the 12-state environment,Figure5DEF.ipynb,base,Figure_5.csv,Fig5D/Fig5D.csv
+Fig5E,Most frequent paths without gating,Figure5DEF.ipynb,base,Figure_5.csv,Fig5E/Fig5E.csv
+Fig5F,Most frequent paths with safety gating,Figure5DEF.ipynb,base,Figure_5.csv,Fig5F/Fig5F.csv
+Fig6A,Path length and effective MAC count,Figures5C_6AB_S2_S3.ipynb,gpu,Figure_6.csv,Fig6A/Fig6A.csv
+Fig6B,Path length and floating-point operations,Figures5C_6AB_S2_S3.ipynb,gpu,Figure_6.csv,Fig6B/Fig6B.csv
+Fig6C,Safety modulation and accident probability,Figure6C.ipynb,safety,Figure_6.csv,Fig6C/Fig6C.csv
+Fig6D,Removing support for the first action,Figure6D.ipynb,safety,Figure_6.csv,Fig6D/Fig6D.csv
+FigS1A,Directed graph,FigureS1.ipynb,base,Figure_S1.csv,FigS1A/FigS1A.csv
+FigS1B,Forward and reverse paths,FigureS1.ipynb,base,Figure_S1.csv,FigS1B/FigS1B.csv
+FigS1C,Training trajectories per node,FigureS1.ipynb,base,Figure_S1.csv,FigS1C/FigS1C.csv
+FigS1D,Maximum number of states per trajectory,FigureS1.ipynb,base,Figure_S1.csv,FigS1D/FigS1D.csv
+FigS2A,Success rate and effective MAC count,Figures5C_6AB_S2_S3.ipynb,gpu,Figure_S2.csv,FigS2A/FigS2A.csv
+FigS2B,Success rate and floating-point operations,Figures5C_6AB_S2_S3.ipynb,gpu,Figure_S2.csv,FigS2B/FigS2B.csv
+FigS3A,Mean path length over ten rollouts,Figures5C_6AB_S2_S3.ipynb,gpu,Figure_S3.csv,FigS3A/FigS3A.csv
+FigS3B,Within-environment rollout variability,Figures5C_6AB_S2_S3.ipynb,gpu,Figure_S3.csv,FigS3B/FigS3B.csv
+FigS4A,Five random walks,FigureS4.ipynb,base,Figure_S4.csv,FigS4A/FigS4A.csv
+FigS4B,Path to the first target,FigureS4.ipynb,base,Figure_S4.csv,FigS4B/FigS4B.csv
+FigS4C,Continuation to a second target,FigureS4.ipynb,base,Figure_S4.csv,FigS4C/FigS4C.csv
+FigS4D,Correlations with four targets,FigureS4.ipynb,base,Figure_S4.csv,FigS4D/FigS4D.csv
+FigS5A,Erdős–Rényi graph,FigureS5.ipynb,gpu,Figure_S5.csv,FigS5A/FigS5A.csv
+FigS5B,Small-world graph,FigureS5.ipynb,gpu,Figure_S5.csv,FigS5B/FigS5B.csv
+FigS5C,Scale-free graph,FigureS5.ipynb,gpu,Figure_S5.csv,FigS5C/FigS5C.csv
+FigS5D,Communities,FigureS5.ipynb,gpu,Figure_S5.csv,FigS5D/FigS5D.csv
+FigS5E,Two-dimensional lattice,FigureS5.ipynb,gpu,Figure_S5.csv,FigS5E/FigS5E.csv
+FigS5F,Random tree,FigureS5.ipynb,gpu,Figure_S5.csv,FigS5F/FigS5F.csv
+FigS5G,Grid maze,FigureS5.ipynb,gpu,Figure_S5.csv,FigS5G/FigS5G.csv
+FigS5H,Barbell with a corridor,FigureS5.ipynb,gpu,Figure_S5.csv,FigS5H/FigS5H.csv
+FigS6A,Excess path length over Dijkstra,FigureS6.ipynb,gpu,Figure_S6.csv,FigS6A/FigS6A.csv
+FigS6B,Navigation success rate,FigureS6.ipynb,gpu,Figure_S6.csv,FigS6B/FigS6B.csv
+FigS7A,Exploration in Maze 1,FigureS7.ipynb,gpu,Figure_S7.csv,FigS7A/FigS7A.csv
+FigS7B,Place-cell responses to the red walk,FigureS7.ipynb,gpu,Figure_S7.csv,FigS7B/FigS7B.csv
+FigS7C,Navigation across twenty mazes,FigureS7.ipynb,gpu,Figure_S7.csv,FigS7C/FigS7C.csv
+FigS8,Episodes needed to approach Dijkstra performance,FigureS8.ipynb,gpu,Figure_S8.csv,FigS8/FigS8.csv
+FigS9A,ECM with all nodes open,FigureS9.ipynb,base,Figure_S9.csv,FigS9A/FigS9A.csv
+FigS9B,SF-GPI with all nodes open,FigureS9.ipynb,base,Figure_S9.csv,FigS9B/FigS9B.csv
+FigS9C,ECM with five blocked nodes,FigureS9.ipynb,base,Figure_S9.csv,FigS9C/FigS9C.csv
+FigS9D,SF-GPI with five blocked nodes,FigureS9.ipynb,base,Figure_S9.csv,FigS9D/FigS9D.csv
+FigS9E,ECM with ten blocked nodes,FigureS9.ipynb,base,Figure_S9.csv,FigS9E/FigS9E.csv
+FigS9F,SF-GPI with ten blocked nodes,FigureS9.ipynb,base,Figure_S9.csv,FigS9F/FigS9F.csv
