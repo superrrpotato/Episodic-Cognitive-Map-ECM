@@ -78,7 +78,9 @@ The cost cell combines formulas with per-environment event counts. For instance,
 
 We generate ten MDPs with two actions and two distinct non-self successors per state and action. The first action includes a random cycle through all states. Transition probabilities follow a symmetric Dirichlet distribution with parameter 0.8. For instance $i=0,\ldots,9$, the NumPy environment seed is $100000+i$ and the PyTorch seed is $503000+i$.
 
-Each of one million walks starts at a uniformly sampled state and takes 20 uniformly sampled actions. For each distinct state–goal pair occurring in this order in a walk, ECM adds the action counts at that state once per walk. We process batches of up to 2,048 walks, stopping at each checkpoint. The horizontal axis counts the upper bound of 22 MAC equivalents per separately stored walk, one per state visit plus one action write. The simulation computes votes in batches for efficiency. Policy extraction and evaluation are excluded from the cost.
+Each of one million exploration walks starts at a uniformly sampled state and takes 20 uniformly sampled actions. Each departure from state $s$ contributes one vote for its action if the goal $g$ occurs at least once later in that walk. A departure after the last visit to $g$ contributes no vote. We process batches of up to 2,048 walks, stopping at each checkpoint.
+
+The overlapping action-initiated episodes share one stored trajectory, as in Figure 6A–B. Each walk costs 21 MAC equivalents, one logical write for each of the 20 state–action pairs and one for the final state. The horizontal axis counts these writes cumulatively. We exclude policy extraction and evaluation.
 
 At each of 16 checkpoints from 10 to one million walks, we simulate one rollout for each of the 9,900 distinct ordered start–goal pairs. Timeouts count as 100 steps. The dashed line is the mean optimal capped path length computed by 100 steps of finite-horizon value iteration on the same MDPs, with unit cost per transition and zero remaining cost at the goal. The curve and band show the mean and sample SD across the ten MDPs. Circles mark 100, 1,000, 10,000, 100,000 and 1,000,000 walks.
 

@@ -15,7 +15,7 @@ The [nine-method benchmark](Figure6AB_S2_S3_S9-S12.ipynb) generates Figure 6A–
 | 2A–D | [Graph representations and navigation](Figure2.ipynb) | Base · CPU | 36 s |
 | 3A–C | [Recursive self-improvement](Figure3.ipynb) | Base · CPU, C++17 | 1 min 48 s |
 | 4B–C, E–H, J–K | [Context-dependent recall and detours](Figure4.ipynb) | Base · CPU | 5 s |
-| 5C–F | [ECM performance and risk-sensitive routes](Figure5CDEF.ipynb) | GPU · PyTorch, CPU | 48 s |
+| 5C–F | [ECM performance and risk-sensitive routes](Figure5CDEF.ipynb) | GPU · PyTorch, CPU | 41 s |
 | 6A–B, S2A–D, S3A–D, S9–S12 | [Performance and computational cost](Figure6AB_S2_S3_S9-S12.ipynb) | Base · CPU, C++17 | See notebook |
 | 6C | [Safety modulation](Figure6C.ipynb) | Safety · CPU, Numba | 2 min 4 s |
 | 6D | [Removing first-action support](Figure6D.ipynb) | Safety · CPU, Numba | 2 min 9 s |
@@ -107,7 +107,7 @@ The plots and source data in this revision were generated together. The benchmar
 
 | Panels | Comparison |
 | --- | --- |
-| 5C | All 16 means and sample SDs match the curve in the manuscript. After one million episodes per MDP, ECM averaged 16.21 steps against an optimum of 14.92. |
+| 5C | All 16 means and sample SDs match the curve in the manuscript. After one million trajectories per MDP (21 million MAC equivalents), ECM averaged 16.17 steps against an optimum of 14.92. |
 | 6A–B, S2–S3, S9–S12 | All 24,400 integer rollout records match the manuscript experiment. Across 244 checkpoints, averaging ten repeats changed the mean length by at most 0.0227 steps relative to using the first repeat. |
 | S6A–B | ECM results matched. CML means changed by up to 2.222 percentage points in excess length and 0.166 percentage points in success. |
 | S7C | Both runs solved 1,979 of 2,000 pairs. The mean ECM length on successful trials changed from 4.4526 to 4.4464. |
