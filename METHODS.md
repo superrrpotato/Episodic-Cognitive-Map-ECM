@@ -41,40 +41,40 @@ The 12-node example uses 20 walks of four distinct states. The sampler uses seed
 
 E and G retain the ten context A episodes. F and H retain the ten context B episodes. G and H navigate from 1 to 2. J and K navigate from 6 to 2 with all 20 memories or the 11 that omit node 11, respectively. In K the projection retains the zero feature column of the blocked state and the drawing omits that state and its edges. Ties follow the listed action order.
 
-## Figures 5C, 6A–B, S2 and S3 · Performance and computational cost
+## Figures 6A–B, S2–S3 and S10–S13 · Performance and computational cost
 
-Each random Markov decision process (MDP) has two distinct non-self outcomes per state and action, with probabilities drawn from a Dirichlet distribution with parameters (0.8, 0.8). Action 0 includes a directed cycle through every state. Ten MDPs are generated per setting. The algorithm seed equals the corresponding stream seed plus 100 for value iteration (VI), 1,000 for successor representation (SR), 2,000 for Q-learning or 3,000 for ECM.
+The [benchmark](Figure6AB_S2_S3_S10-S13.ipynb) tests nine methods in ten 1,000-state Markov decision processes. Each of three actions has two distinct non-self outcomes, with probabilities drawn from a Dirichlet distribution with parameters (0.8, 0.8). Action 0 includes a directed cycle through every state. For environment $i=10,\ldots,19$, the model seed is $300000+i$. The C++ `mt19937_64` streams use $700000+i$ for walks and $830000+i$ for action tie priorities. The experience-based methods share random trajectories of 20 transitions, with uniform starts and actions. VI, VI\* and MaxP receive the exact transition model.
 
-| Panels | States | Actions | MDP seeds | Stream seeds | Rollouts per pair | Maximum episodes for ECM / SR / Q-learning |
-| --- | ---: | ---: | --- | --- | ---: | --- |
-| 5C | 100 | 2 | 100000–100009 | 500000–500009 | 1 | 500,000 / 500,000 / 500,000 |
-| 6A–B, S2 | 1,000 | 3 | 300000–300009 | 700000–700009 | 1 | 10 million / 10 million / 100,000 |
-| S3 | 1,000 | 3 | 300000–300009 | 700000–700009 | 10 | 10 million / 1 million / 100,000 |
+| Method | Policy at a checkpoint | Budgets per environment |
+| --- | --- | --- |
+| ECM | Each departure from the current state votes for its action once if the goal appears later in the same trajectory. Multiple later visits to the goal count once per departure. | 30 trajectory counts |
+| ECM\* | Initialize distances from mean first-future-visit delays. Propagate distances through observed outcomes in half-step units, including a unit step cost. Use the first action to win six consecutive rounds, or the action at round 100. | 30 trajectory counts |
+| TD-SR | Start with zero successor estimates and update the current row after each transition, with learning rate 0.1 and discount 0.95. | 33 trajectory counts |
+| MC-SR | Average discounted future visits over every departure from each observed state. Include the current visit and use discount 0.95. Both SR methods select actions using the fitted one-step probabilities. | 33 trajectory counts |
+| Q | Update costs for all nonterminal goals in chronological order. Initial costs are 30 off the goal and zero at it. | 33 trajectory counts |
+| Q\* | Process each walk in reverse, storing savings relative to 30. Cache targets and reuse identical calculations across goals during the first 1,500 walks. Both Q variants start at learning rate 0.4 and halve it after stages of 1,500, 3,000, 6,000, … walks. | 33 trajectory counts |
+| VI | Evaluate expected remaining costs, starting at horizon one. | Horizons 3–10, 15, 20 and 30 |
+| VI\* | Compute steps saved relative to the horizon. Omit zero terms and products by one. Skip actions whose best possible outcome is strictly dominated, retaining near ties. | Same horizons as VI |
+| MaxP | Maximize the product of transition probabilities discounted by 0.8 per edge. Use all discovered route scores, including tentative ones. Average over the possible outcomes of the first action. | 30 counts of settled pairs, from 0 to 999,000 |
 
-VI starts from zero values and performs all-goal Bellman sweeps using the supplied probabilities, unit step cost and zero cost at the goal. Checkpoints are sweeps 1–20, 30, 50, 100 and 200. Only episode-based methods have episode markers. They sample uniform starts and actions for 20 transitions, with checkpoints at 1, 2 and 5 times successive powers of ten starting at 10 episodes.
+**Cost accounting.** The axes count learning and preprocessing before the goal is given. Planning, policy extraction, comparisons, integer bookkeeping and evaluation are excluded. Each ECM trajectory stores 20 state–action words and one final state. The same row represents all 20 overlapping episodes. Each logical write counts as one MAC equivalent and zero FLOPs. The other methods use two FLOPs per MAC equivalent. Zero settled pairs in MaxP still costs 6,000 multiplications. These accounting conventions do not estimate runtime or energy.
 
-- **SR** applies sequential temporal-difference updates to the current state's entire row with learning rate 0.1 and discount 0.95. At evaluation it estimates action-dependent transitions from counts, assigns uniform probabilities to unobserved rows and maximizes expected successor occupancy of the goal.
-- **Q-learning** updates the costs for all goals at each transition with learning rate 0.1 and discount 1. It selects the action of minimum estimated cost.
-- **ECM** records whether state $s$ occurs before goal $g$ anywhere in an episode. Each qualifying pair receives the episode's action counts at $s$ once, even if the pair occurs repeatedly. The highest vote total determines the action.
+The cost cell combines formulas with per-environment event counts. For instance, Q costs four FLOPs per nonterminal goal and transition. Q\* counts nonzero updates, target refreshes, savings from shared updates and changes in learning rate. Its policy replay uses independent goal blocks. The optional audit regenerates the data-dependent counters, including those for the cached implementation. It compares Q\* actions at each budget with the replay and reconstructs both axes for all 244 points.
 
-For $N$ states, $A$ actions, $k=2$ outcomes and $L=20$ transitions, the horizontal axes report leading-order computational estimates.
+**Additional checks in Appendix J.** At 10,000 trajectories, the notebook compares immediate and deferred Q\* target refreshes, charging for the final update of any remaining stale targets. For VI, it measures the fraction of exact zeros at horizons one through seven. It then accounts for savings in the order of the horizon shift, skipping zeros, omitting products by one and pruning dominated actions. The source archive includes these checks in `benchmark/q_refresh.csv`, `benchmark/vi_by_graph.csv` and `benchmark/vi_horizons.csv`.
 
-| Method | Unit | Effective multiply–accumulate equivalents | Floating-point operations |
-| --- | --- | ---: | ---: |
-| ECM | Episode | $L+2$ | 0 |
-| VI | All-goal sweep | $N^2Ak$ | $2N^2Ak$ |
-| SR | Episode | $2LN$ | $4LN$ |
-| Q-learning | Episode | $2LN$ | $5LN$ |
+**Matched evaluation.** Each policy is tested from every distinct ordered start–goal pair. At step $t$ (zero-based), the random draw depends on the environment, start, goal, repeat and $t$, and is shared across methods and budgets. Reaching the goal by transition 100 counts as success. A timeout costs 100 steps. Each of the 24,400 rows of `benchmark/rollouts.csv` in the source archive gives the summed path lengths and arrivals across 999,000 pairs.
 
-The ECM convention assigns one effective MAC-equivalent to each of up to $L+1$ state writes and one additional weight write. Setting a weight to one requires no floating-point arithmetic. The simulator uses arithmetic to aggregate ECM votes and dense multiplication for VI. The estimates describe binary storage and sparse sweeps, respectively. They exclude policy extraction, evaluation and simulator overhead. They do not measure elapsed time or memory traffic.
+- **6A–B** use the first repeat, averaged over ten environments. The axes are MAC equivalents and FLOPs. Marker size denotes 100, 1,000, 10,000, 100,000 or 1,000,000 input trajectories.
+- **S2A–D** use the same repeat for success rates. A–B use MAC equivalents and C–D use FLOPs. A and C show ECM, Q, TD-SR and VI. B and D show ECM\*, Q\*, MC-SR, VI\* and MaxP.
+- **S3A–D** use the same method groups, with MAC equivalents throughout. A–B average all ten repeats within each environment and then average environments. C–D show the sample SD of the ten repeat means within each environment, averaged over environments. Where present, shading in these figures gives one sample SD across environment means.
+- **S10–S13** use the same first-repeat measurements as 6A–B. These rows compare ECM and ECM\*, TD-SR and MC-SR, Q and Q\*, and VI and VI\*, respectively.
 
-Every checkpoint tests all ordered pairs. First arrival by step 100 counts as success. Timeouts contribute 100 steps. Figures 5C, 6A–B and S3A show mean capped length. S2 shows success. S3 uses evaluation seed `100*MDP_seed + checkpoint_index`. In S3B each rollout index gives one mean over 999,000 pairs within each MDP. The band around zero has half-width equal to the average across MDPs of the sample SD of those ten means.
-
-## Figures 5D–F, 6C and 6D · Risk and memory interventions
+## Figures 5C–E, 6C and 6D · Risk and memory interventions
 
 For per-visit risk $p(s)$, an episode's accident probability is $R=1-\prod_t(1-p(s_t))$, including the initial state, repeated visits and the last state. Safety gating weights votes by $\exp(-\beta R)$.
 
-**5D–F.** The fixed 12-state model has two actions per state and two outcomes per action. D shows the actual risk scale up to 7.5% at state 8. The original drawing labeled the upper end as 1%. Seed 58 generates 5,000 walks of seven transitions. Each qualifying walk contributes the action at the first occurrence of the current state preceding the goal. E uses equal votes and F uses $\beta=20$. Each policy receives 5,000 trials from state 1 to 3 with seed 123 and a 20-step limit. The four most frequent successful routes are percentages of all trials.
+**5C–E.** The fixed 12-state model has two actions per state and two outcomes per action. C shows the actual risk scale up to 7.5% at state 8. The original drawing labeled the upper end as 1%. Seed 58 generates 5,000 walks of seven transitions. Each qualifying walk contributes the action at the first occurrence of the current state preceding the goal. D uses equal votes and E uses $\beta=20$. Each policy receives 5,000 trials from state 1 to 3 with seed 123 and a 20-step limit. The four most frequent successful routes are percentages of all trials.
 
 **6C–D.** Each panel uses ten 1,000-state MDPs with three actions and the two-outcome construction above. Each 20-transition walk votes for its initial action at its start state once per distinct goal visited. Ties use fixed action priorities. One rollout per ordered pair uses seed `s + 8000000` for graph seed $s$, with matched transition draws across conditions. The horizon and failure cost are both 100.
 
@@ -132,6 +132,8 @@ For C, each window of 50, 100, 200 or 400 positions gives one vector of maximum 
 
 Seed $5000+m$ selects 200 pairs of free positions at least 1.5 units apart. The panel summarizes the first 100 per maze. Both length means use ECM successes. Dijkstra's algorithm uses a visibility graph over the endpoints and corners of expanded walls. The example uses the first pair whose direct path is obstructed.
 
+**Additional CPU comparison.** The last section of [Figure S7](FigureS7.ipynb) uses the same walls and first 100 evaluation pairs per maze, with newly generated CPU walks and a shared memory for all five steering rules. The two deterministic controls use one trial per pair. The three noisy conditions use three trials per pair, with seeds `971 + 100000*m + 100*r + i` for maze, repeat and pair. These 22,000 trials are separate from S7C. Length ratios use trials solved by both the tested method and its matched broad-readout control.
+
 ## Figure S8 · Episodes to reach the navigation criterion
 
 For each $N$ in 100, 200, 500, 1,000, 2,000, 5,000 and 10,000, ten Erdős–Rényi graphs have edge probability $2/N$ and seeds $s=1000N+90+i$ for $i=0$ through 9. Each component joins the growing first component with one random edge. Each graph has 1,000 fixed ordered test pairs sampled with replacement. Walks use seed $s+9000000$, shuffled blocks of starts and goals excluding test pairs in either orientation. Each walk stops at its goal or after $\lceil\sqrt{N}\rceil$ transitions. Every walk contributes its binary outer product, with no memory replacement.
@@ -140,7 +142,7 @@ Evaluation uses the normalized votes and revisit penalty of Figure 3 with fixed 
 
 ## Figure S9 · Transfer under changing risks and blocked nodes
 
-Ten 100-state MDPs have two actions, two outcomes per action and the transition construction used in Figure 5C. For environment $i=0$ through 9, seeds $300000+i$ and $700000+i$ generate the model and five million shared walks of 20 transitions. Child streams of `[5971221, i]` generate risk maps and tie priorities. Four training and five test maps each assign one state risk 0.003 and four states risk 0.00001 per visit. Each test draw $j$ blocks the first 0, 5 or 10 states in a permutation seeded at $970000+5i+j$. The test hazards lie outside these ten states. Entering a blocked state consumes a step and leaves the agent in place.
+Ten 100-state MDPs have two actions, two outcomes per action and the directed-cycle construction described for Figure 6A–B. For environment $i=0$ through 9, seeds $300000+i$ and $700000+i$ generate the model and five million shared walks of 20 transitions. Child streams of `[5971221, i]` generate risk maps and tie priorities. Four training and five test maps each assign one state risk 0.003 and four states risk 0.00001 per visit. Each test draw $j$ blocks the first 0, 5 or 10 states in a permutation seeded at $970000+5i+j$. The test hazards lie outside these ten states. Entering a blocked state consumes a step and leaves the agent in place.
 
 ECM excludes memories containing blocked states and uses the first-action votes and safety weights of Figure 6C. Successor features with generalized policy improvement (SF-GPI) use a neutral unit cost and four training costs $1+10000p(s')$. For each goal, 32,768 Q-learning sweeps produce five source policies. Each frozen policy receives 8,192 TD(0) sweeps on next-state indicators. The Q-learning rates are 0.15, 0.045 and 0.01 for the first quarter, second quarter and second half. TD(0) uses 0.15 for the first quarter and 0.04 thereafter. Both stages average every sixteenth estimate in the second half. At transfer, SF-GPI minimizes predicted cost across actions and policies under $1+\lambda p(s')$. Its study-specific one-step correction replaces blocked outcomes in the observed transitions with the current state before consulting the frozen features. The $\lambda$ grid supplements the Figure 6C grid with 10 and 30.
 

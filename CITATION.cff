@@ -5,7 +5,7 @@ message: "Please cite this software and include the exact Git commit used in you
 authors:
   - family-names: Yang
     given-names: Yukun
-version: "2026.12.27"
+version: "2026.12.31"
 repository-code: "https://github.com/superrrpotato/Episodic-Cognitive-Map-ECM"
 license: MIT
 keywords:

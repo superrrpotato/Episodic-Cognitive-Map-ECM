@@ -4,7 +4,9 @@ How can an agent choose an action for a new goal by recalling earlier episodes? 
 
 **[Start with Figure 4](Figure4.ipynb)** · [Methods and seeds](METHODS.md) · [Panel index](panel_index.csv) · [Source data](Source_Data.zip)
 
-Each of the 14 notebooks contains the code for one experiment or a set of related simulations. The 55 experimental panels are embedded as outputs. Open a notebook to inspect its plots, or choose **Restart Kernel and Run All Cells** to regenerate them. No project Python modules, prior results or other notebooks are required. The C++ and Triton kernels are included in the cells that use them.
+The 14 self-contained notebooks cover 66 experimental panels. Each notebook includes its plots, simulation code and any compiled kernels it uses. Choose **Restart Kernel and Run All Cells** to regenerate the results. No other notebooks or downloaded datasets are required.
+
+The [nine-method benchmark](Figure6AB_S2_S3_S10-S13.ipynb) generates Figure 6A–B and the related supplementary figures from one set of policies. Figure 5C–E now contains the three [risk and route panels](Figure5CDE.ipynb). The earlier 100-state cost comparison is available in the [previous revision](https://github.com/superrrpotato/Episodic-Cognitive-Map-ECM/tree/14bc586352bbb4e409b9b24385bf756dfbf98e7f).
 
 ## Find an experiment
 
@@ -13,15 +15,15 @@ Each of the 14 notebooks contains the code for one experiment or a set of relate
 | 2A–D | [Graph representations and navigation](Figure2.ipynb) | Base · CPU | 36 s |
 | 3A–C | [Recursive self-improvement](Figure3.ipynb) | Base · CPU, C++17 | 1 min 48 s |
 | 4B–C, E–H, J–K | [Context-dependent recall and detours](Figure4.ipynb) | Base · CPU | 5 s |
-| 5C, 6A–B, S2A–B, S3A–B | [Performance and computational cost](Figures5C_6AB_S2_S3.ipynb) | GPU · CUDA, Triton, Numba | 30 min 7 s |
-| 5D–F | [Risk-sensitive routes](Figure5DEF.ipynb) | Base · CPU | 5 s |
+| 5C–E | [Risk-sensitive routes](Figure5CDE.ipynb) | Base · CPU | 5 s |
+| 6A–B, S2A–D, S3A–D, S10–S13 | [Performance and computational cost](Figure6AB_S2_S3_S10-S13.ipynb) | Base · CPU, C++17 | See notebook |
 | 6C | [Safety modulation](Figure6C.ipynb) | Safety · CPU, Numba | 2 min 4 s |
 | 6D | [Removing first-action support](Figure6D.ipynb) | Safety · CPU, Numba | 2 min 9 s |
 | S1A–D | [Directed graphs](FigureS1.ipynb) | Base · CPU | 20 s |
 | S4A–D | [Foraging with multiple targets](FigureS4.ipynb) | Base · CPU | 6 s |
 | S5A–H | [Eight graph topologies](FigureS5.ipynb) | GPU environment · CPU, Numba | 1 min 51 s |
 | S6A–B | [ECM and CML across graph sizes](FigureS6.ipynb) | GPU · PyTorch | 23 min 13 s |
-| S7A–C | [Continuous mazes](FigureS7.ipynb) | GPU · CPU and CUDA | 2 min 51 s |
+| S7A–C | [Continuous mazes](FigureS7.ipynb) | GPU · CPU, C++17 and CUDA | 2 min 51 s for A–C |
 | S8 | [Episode count versus graph size](FigureS8.ipynb) | GPU · CUDA, GNU C++17 | 2 min 46 s |
 | S9A–F | [Transfer with blocked nodes](FigureS9.ipynb) | Base · CPU, C++17 | 4 min 13 s |
 
@@ -58,7 +60,9 @@ Start JupyterLab in the base environment. The two additional kernels below are s
 
 ### CPU simulations with compiled code
 
-Figures 3 and S9 compile their inline C++17 sources with `c++`. The macOS runs used Apple Clang 17.0.0. To select another compiler, set `CXX` before starting JupyterLab. Set `RSI_WORKERS` or `BLOCKING_WORKERS` to limit parallel jobs. S9 needs a little-endian machine and at least 3 GB of free storage per run.
+Figures 3, 6A–B, S7 (noise comparison) and S9 compile their inline C++17 sources with `c++`. The macOS runs used Apple Clang 17.0.0. To select another compiler, set `CXX` before starting JupyterLab. Set `RSI_WORKERS`, `ECM_WORKERS` or `BLOCKING_WORKERS` to limit parallel jobs in Figures 3, 6A–B or S9, respectively. The benchmark and S9 each need a little-endian machine and about 3 GB of free storage per run.
+
+The benchmark evaluates 2,440 policies, each on ten repeats of 999,000 distinct ordered start–goal pairs. To check the learning and preprocessing costs independently, run the optional counter audit at the end of the notebook. It retrains Q\* with cached targets and verifies the selected actions against the saved policies.
 
 For 6C and 6D, the safety environment used CPython 3.12.16 on macOS with four Numba threads. Register the kernel from the repository root in another terminal.
 
@@ -81,31 +85,27 @@ python3.10 -m venv .venv-gpu
 .venv-gpu/bin/python -m ipykernel install --user --name ecm-gpu --display-name "ECM GPU"
 ```
 
-The [benchmark](Figures5C_6AB_S2_S3.ipynb) runs all four settings by default, including ten million exploration episodes per environment for the largest ECM and SR sweeps. To test its implementation quickly, set `COST_RUNS = ("demo",)` in the configuration cell and run all cells. The 12-state check took about three seconds and produced eight observations. The demo skips the paper panels. Restore the default tuple to reproduce them.
-
 ## Outputs and interpretation
 
-Each run creates a new `outputs/<notebook name>/run-*/` directory. Panel subdirectories contain a vector PDF, a PNG and one or more CSV files. The `data/` directory holds intermediate records when needed. Rerunning leaves earlier directories intact. To reclaim space, remove only run directories you no longer need.
+Each run creates a new `outputs/<notebook name>/run-*/` directory. Rerunning leaves earlier directories intact. Panel directories contain CSV tables. The benchmark saves the PDF and PNG for each group of related panels at the run root and stores rollout totals, intermediate policy tables and generated sources in `data/`. Other notebooks save the plots with their panel tables.
 
-[Source_Data.zip](Source_Data.zip) is a separate export from the executed notebooks. It contains a guide and one CSV per figure for Figures 2–6 and S1–S9. Filter `panel_id` for the panel and `table_id` for the measurement or supporting table. The notebooks never read this archive. There are no external experimental datasets.
+[Source_Data.zip](Source_Data.zip) contains a guide and one CSV per figure for Figures 2–6 and S1–S13. Filter `panel_id` for the panel and `table_id` for the measurement or supporting table. The `benchmark/` folder holds 24,400 rollout totals, 244 summaries and 2,570 operation counts. The `planning_noise/` folder contains the additional CPU experiment in Figure S7, including 22,000 trials. The notebooks never read this archive.
 
 - Figure 2 uses one connected graph for all four panels. Seven links joining components were inferred from the earlier curves because the original choices were unrecorded. C and D use the Methods settings and the unshifted shortest-path mean of 4.77576.
 - Figure 4 retains five explicitly specified example walks. The routes are computed by voting.
-- In Figure 5D the simulation reaches 7.5% per-visit risk at state 8. The earlier illustration labelled the maximum as 1%. In S5C the original illustration shares 194 of 196 edges with the measured graph. The notebook draws the measured graph.
-- VI checkpoints count model sweeps. Standard TD-based SR, Q-learning and ECM checkpoints count episodes. The cost axes are analytical estimates evaluated at the simulated checkpoints. A binary ECM weight assignment uses no floating-point arithmetic.
+- In Figure 5C the simulation reaches 7.5% per-visit risk at state 8. The earlier illustration labelled the maximum as 1%. In S5C the original illustration shares 194 of 196 edges with the measured graph. The notebook draws the measured graph.
+- VI and VI\* checkpoints count planning horizons. MaxP counts settled ordered pairs. ECM, SR and Q-learning variants count 20-transition walks. The horizontal axes measure learning or preprocessing before the goal is given. One logical ECM write counts as one MAC equivalent and zero FLOPs.
 - In S1C–D the horizontal Dijkstra reference averages over all reachable ordered pairs, while ECM lengths use pairs solved unaided within 64 moves. The tables also report success rates and shortest paths on the same solved pairs for direct comparisons. S7C uses the first 100 evaluation pairs per maze. Its random fallback for a zero heading now has an explicit seed.
 
 The [methods](METHODS.md) give the sampling protocols, seeds, failure penalties, denominators and uncertainty estimates. Device-specific random streams, floating-point ties and library versions can change individual trials. Each printed run directory contains the measurements for that execution.
 
 ### Comparison with the manuscript
 
-The plots and source data in this revision were generated together. The following differences refer to the earlier numerical results, using the same settings and comparing means at matching checkpoints or graph sizes. The values in the notebooks have no post hoc curve shifts.
+The plots and source data in this revision were generated together. The benchmark comparison uses the current manuscript data. S6, S7C and S9 compare with earlier runs at matching graph sizes or test conditions. The values in the notebooks have no post hoc curve shifts.
 
 | Panels | Comparison |
 | --- | --- |
-| 5C, 6A–B | The largest change in mean capped length was 0.1113 steps for 100 states and 0.1455 steps for 1,000 states. For 6A–B, all four final means changed by less than 0.006 steps. |
-| S2A–B | Mean success changed by at most 0.277 percentage points. |
-| S3A–B | The largest change in mean length was 0.2872 steps. The largest change in mean within-environment SD was 0.0045 steps. The ten rollout means in B reproduce the corresponding mean in A to within 3 × 10⁻¹⁴ steps for all 720 records. |
+| 6A–B, S2–S3, S10–S13 | All 24,400 integer rollout records match the manuscript experiment. Across 244 checkpoints, averaging ten repeats changed the mean length by at most 0.0227 steps relative to using the first repeat. |
 | S6A–B | ECM results matched. CML means changed by up to 2.222 percentage points in excess length and 0.166 percentage points in success. |
 | S7C | Both runs solved 1,979 of 2,000 pairs. The mean ECM length on successful trials changed from 4.4526 to 4.4464. |
 | S9 | ECM results matched. The largest change in the mean SF-GPI length was less than 0.00011 steps. |
