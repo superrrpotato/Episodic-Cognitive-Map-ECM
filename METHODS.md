@@ -70,11 +70,19 @@ The cost cell combines formulas with per-environment event counts. For instance,
 - **S3A–D** use the same method groups, with MAC equivalents throughout. A–B average all ten repeats within each environment and then average environments. C–D show the sample SD of the ten repeat means within each environment, averaged over environments. Where present, shading in these figures gives one sample SD across environment means.
 - **S10–S13** use the same first-repeat measurements as 6A–B. These rows compare ECM and ECM\*, TD-SR and MC-SR, Q and Q\*, and VI and VI\*, respectively.
 
-## Figures 5C–E, 6C and 6D · Risk and memory interventions
+## Figure 5C · Mean path length on 100-state MDPs
+
+We generate ten MDPs with two actions and two distinct non-self successors per state and action. The first action includes a random cycle through all states. Transition probabilities follow a symmetric Dirichlet distribution with parameter 0.8. For instance $i=0,\ldots,9$, the NumPy environment seed is $100000+i$ and the PyTorch seed is $503000+i$.
+
+Each of one million walks starts at a uniformly sampled state and takes 20 uniformly sampled actions. For each distinct state–goal pair occurring in this order in a walk, ECM adds the action counts at that state once per walk. We process batches of up to 2,048 walks, stopping at each checkpoint. The horizontal axis counts the upper bound of 22 MAC equivalents per separately stored walk, one per state visit plus one action write. The simulation computes votes in batches for efficiency. Policy extraction and evaluation are excluded from the cost.
+
+At each of 16 checkpoints from 10 to one million walks, we simulate one rollout for each of the 9,900 distinct ordered start–goal pairs. Timeouts count as 100 steps. The dashed line is the mean optimal capped path length computed by 100 steps of finite-horizon value iteration on the same MDPs, with unit cost per transition and zero remaining cost at the goal. The curve and band show the mean and sample SD across the ten MDPs. Circles mark 100, 1,000, 10,000, 100,000 and 1,000,000 walks.
+
+## Figures 5D–F, 6C and 6D · Risk and memory interventions
 
 For per-visit risk $p(s)$, an episode's accident probability is $R=1-\prod_t(1-p(s_t))$, including the initial state, repeated visits and the last state. Safety gating weights votes by $\exp(-\beta R)$.
 
-**5C–E.** The fixed 12-state model has two actions per state and two outcomes per action. C shows the actual risk scale up to 7.5% at state 8. The original drawing labeled the upper end as 1%. Seed 58 generates 5,000 walks of seven transitions. Each qualifying walk contributes the action at the first occurrence of the current state preceding the goal. D uses equal votes and E uses $\beta=20$. Each policy receives 5,000 trials from state 1 to 3 with seed 123 and a 20-step limit. The four most frequent successful routes are percentages of all trials.
+**5D–F.** The fixed 12-state model has two actions per state and two outcomes per action. D shows the actual risk scale up to 7.5% at state 8. The original drawing labeled the upper end as 1%. Seed 58 generates 5,000 walks of seven transitions. Each qualifying walk contributes the action at the first occurrence of the current state preceding the goal. E uses equal votes and F uses $\beta=20$. Each policy receives 5,000 trials from state 1 to 3 with seed 123 and a 20-step limit. The four most frequent successful routes are percentages of all trials.
 
 **6C–D.** Each panel uses ten 1,000-state MDPs with three actions and the two-outcome construction above. Each 20-transition walk votes for its initial action at its start state once per distinct goal visited. Ties use fixed action priorities. One rollout per ordered pair uses seed `s + 8000000` for graph seed $s$, with matched transition draws across conditions. The horizon and failure cost are both 100.
 

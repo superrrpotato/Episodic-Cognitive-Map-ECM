@@ -14,9 +14,10 @@ Fig4G,Route in context A,Figure4.ipynb,base,Figure_4.csv,Fig4G/Fig4G.csv
 Fig4H,Route in context B,Figure4.ipynb,base,Figure_4.csv,Fig4H/Fig4H.csv
 Fig4J,Route from node 6 before blocking,Figure4.ipynb,base,Figure_4.csv,Fig4J/Fig4J.csv
 Fig4K,Route after blocking node 11,Figure4.ipynb,base,Figure_4.csv,Fig4K/Fig4K.csv
-Fig5C,Risk in the 12-state environment,Figure5CDE.ipynb,base,Figure_5.csv,Fig5C/Fig5C.csv
-Fig5D,Most frequent paths without gating,Figure5CDE.ipynb,base,Figure_5.csv,Fig5D/Fig5D.csv
-Fig5E,Most frequent paths with safety gating,Figure5CDE.ipynb,base,Figure_5.csv,Fig5E/Fig5E.csv
+Fig5C,ECM path length and the value iteration optimum on 100-state MDPs,Figure5CDE.ipynb,gpu,Figure_5.csv,Fig5C/Fig5C.csv
+Fig5D,Risk in the 12-state environment,Figure5CDE.ipynb,gpu,Figure_5.csv,Fig5D/Fig5D.csv
+Fig5E,Most frequent paths without gating,Figure5CDE.ipynb,gpu,Figure_5.csv,Fig5E/Fig5E.csv
+Fig5F,Most frequent paths with safety gating,Figure5CDE.ipynb,gpu,Figure_5.csv,Fig5F/Fig5F.csv
 Fig6A,Mean path length versus MAC equivalents,Figure6AB_S2_S3_S10-S13.ipynb,base,Figure_6.csv,Fig6A/Fig6A.csv
 Fig6B,Mean path length versus FLOPs,Figure6AB_S2_S3_S10-S13.ipynb,base,Figure_6.csv,Fig6B/Fig6B.csv
 Fig6C,Safety modulation and accident probability,Figure6C.ipynb,safety,Figure_6.csv,Fig6C/Fig6C.csv

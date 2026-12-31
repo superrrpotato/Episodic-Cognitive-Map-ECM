@@ -4,9 +4,9 @@ How can an agent choose an action for a new goal by recalling earlier episodes? 
 
 **[Start with Figure 4](Figure4.ipynb)** · [Methods and seeds](METHODS.md) · [Panel index](panel_index.csv) · [Source data](Source_Data.zip)
 
-The 14 self-contained notebooks cover 66 experimental panels. Each notebook includes its plots, simulation code and any compiled kernels it uses. Choose **Restart Kernel and Run All Cells** to regenerate the results. No other notebooks or downloaded datasets are required.
+The 14 self-contained notebooks cover 67 experimental panels. Each notebook includes its plots, simulation code and any compiled kernels it uses. Choose **Restart Kernel and Run All Cells** to regenerate the results. No other notebooks or downloaded datasets are required.
 
-The [nine-method benchmark](Figure6AB_S2_S3_S10-S13.ipynb) generates Figure 6A–B and the related supplementary figures from one set of policies. Figure 5C–E now contains the three [risk and route panels](Figure5CDE.ipynb). The earlier 100-state cost comparison is available in the [previous revision](https://github.com/superrrpotato/Episodic-Cognitive-Map-ECM/tree/14bc586352bbb4e409b9b24385bf756dfbf98e7f).
+The [nine-method benchmark](Figure6AB_S2_S3_S10-S13.ipynb) generates Figure 6A–B and the related supplementary figures from one set of policies. [Figure 5C–F](Figure5CDE.ipynb) measures how closely ECM approaches the optimal mean path length on 100-state MDPs and shows how safety gating changes routes in a 12-state example.
 
 ## Find an experiment
 
@@ -15,7 +15,7 @@ The [nine-method benchmark](Figure6AB_S2_S3_S10-S13.ipynb) generates Figure 6A�
 | 2A–D | [Graph representations and navigation](Figure2.ipynb) | Base · CPU | 36 s |
 | 3A–C | [Recursive self-improvement](Figure3.ipynb) | Base · CPU, C++17 | 1 min 48 s |
 | 4B–C, E–H, J–K | [Context-dependent recall and detours](Figure4.ipynb) | Base · CPU | 5 s |
-| 5C–E | [Risk-sensitive routes](Figure5CDE.ipynb) | Base · CPU | 5 s |
+| 5C–F | [ECM performance and risk-sensitive routes](Figure5CDE.ipynb) | GPU · PyTorch, CPU | 48 s |
 | 6A–B, S2A–D, S3A–D, S10–S13 | [Performance and computational cost](Figure6AB_S2_S3_S10-S13.ipynb) | Base · CPU, C++17 | See notebook |
 | 6C | [Safety modulation](Figure6C.ipynb) | Safety · CPU, Numba | 2 min 4 s |
 | 6D | [Removing first-action support](Figure6D.ipynb) | Safety · CPU, Numba | 2 min 9 s |
@@ -75,7 +75,7 @@ python3.12 -m venv .venv-safety
 
 ### CUDA and accelerated graph simulations
 
-The Linux runs used CPython 3.10.20, an NVIDIA A40 per GPU job, the CUDA 12.8 build of PyTorch and GNU C++ 14.2.0. S5 uses the same packages but runs on CPU. S8 needs a C++17 compiler and several GB of host and device memory. For S8 allow at least 16 GB of system memory and 12 GB of GPU memory. Larger batches or concurrent runs can require more.
+The Linux runs used the CUDA 12.8 build of PyTorch. Figure 5C ran on an NVIDIA RTX PRO 4000 Blackwell. The other GPU runs used an NVIDIA A40 per job, CPython 3.10.20 and GNU C++ 14.2.0. S5 uses the same packages but runs on CPU. S8 needs a C++17 compiler and several GB of host and device memory. For S8 allow at least 16 GB of system memory and 12 GB of GPU memory. Larger batches or concurrent runs can require more.
 
 ```bash
 python3.10 -m venv .venv-gpu
@@ -93,7 +93,8 @@ Each run creates a new `outputs/<notebook name>/run-*/` directory. Rerunning lea
 
 - Figure 2 uses one connected graph for all four panels. Seven links joining components were inferred from the earlier curves because the original choices were unrecorded. C and D use the Methods settings and the unshifted shortest-path mean of 4.77576.
 - Figure 4 retains five explicitly specified example walks. The routes are computed by voting.
-- In Figure 5C the simulation reaches 7.5% per-visit risk at state 8. The earlier illustration labelled the maximum as 1%. In S5C the original illustration shares 194 of 196 edges with the measured graph. The notebook draws the measured graph.
+- Figure 5C saves the 16 plotted means in `Fig5C.csv` and all 160 measurements in `Fig5C_runs.csv`. The notebook also packages the plots and tables for C–F in `Figure5C-F.zip`.
+- In Figure 5D the simulation reaches 7.5% per-visit risk at state 8. The earlier illustration labelled the maximum as 1%. In S5C the original illustration shares 194 of 196 edges with the measured graph. The notebook draws the measured graph.
 - VI and VI\* checkpoints count planning horizons. MaxP counts settled ordered pairs. ECM, SR and Q-learning variants count 20-transition walks. The horizontal axes measure learning or preprocessing before the goal is given. One logical ECM write counts as one MAC equivalent and zero FLOPs.
 - In S1C–D the horizontal Dijkstra reference averages over all reachable ordered pairs, while ECM lengths use pairs solved unaided within 64 moves. The tables also report success rates and shortest paths on the same solved pairs for direct comparisons. S7C uses the first 100 evaluation pairs per maze. Its random fallback for a zero heading now has an explicit seed.
 
@@ -105,6 +106,7 @@ The plots and source data in this revision were generated together. The benchmar
 
 | Panels | Comparison |
 | --- | --- |
+| 5C | All 16 means and sample SDs match the curve in the manuscript. After one million episodes per MDP, ECM averaged 16.21 steps against an optimum of 14.92. |
 | 6A–B, S2–S3, S10–S13 | All 24,400 integer rollout records match the manuscript experiment. Across 244 checkpoints, averaging ten repeats changed the mean length by at most 0.0227 steps relative to using the first repeat. |
 | S6A–B | ECM results matched. CML means changed by up to 2.222 percentage points in excess length and 0.166 percentage points in success. |
 | S7C | Both runs solved 1,979 of 2,000 pairs. The mean ECM length on successful trials changed from 4.4526 to 4.4464. |
