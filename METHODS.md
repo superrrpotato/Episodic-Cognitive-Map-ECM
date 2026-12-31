@@ -23,7 +23,7 @@ All four panels use an undirected Erdős–Rényi graph with 100 nodes, edge pro
 | C | 1, 2, 5, 10, 20, 50, 100, 200, 500, 1,000 | 16 | `42 + 1000*r + j` |
 | D | 100 | 2 through 25 | `42 + 123*r + j` |
 
-Binary and graded ECM share the same walks. Graded ECM takes the maximum Gaussian weight across visits to each node in an episode, with peak 1 at $L/2$ and SD $L/4$. The planner takes an adjacent goal directly and otherwise chooses the highest-scoring unused directed edge, resolving ties by adjacency order. Exhausting the available actions or failing to arrive within 32 steps costs 15 steps. Each repeat averages all ordered pairs. Bands span one population SD across repeats. The Dijkstra line uses the shortest-path mean without an offset.
+Binary and graded ECM share the same walks. Graded ECM takes the maximum Gaussian weight across visits to each node in an episode, with peak 1 at $L/2$ and SD $L/4$. The planner takes an adjacent goal directly and otherwise chooses the highest-scoring unused directed edge, resolving ties by adjacency order. Successful trials contribute the number of steps to the goal. Trials in which the agent runs out of available moves or fails to reach the goal within 32 steps count as 32 steps. Each repeat averages all ordered pairs. Bands span one population SD across repeats. The Dijkstra line uses the shortest-path mean without an offset.
 
 ## Figure 3 · Recursive self-improvement
 
