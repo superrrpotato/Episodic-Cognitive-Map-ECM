@@ -43,12 +43,14 @@ E and G retain the ten context A episodes. F and H retain the ten context B epis
 
 ## Figures 6A–B, S2–S3 and S10–S13 · Performance and computational cost
 
+The repository uses S10–S13 for the four comparisons numbered S9–S12 in Supplementary Information, Section I. The ECM and ECM\* comparison is saved as `FigS10`.
+
 The [benchmark](Figure6AB_S2_S3_S10-S13.ipynb) tests nine methods in ten 1,000-state Markov decision processes. Each of three actions has two distinct non-self outcomes, with probabilities drawn from a Dirichlet distribution with parameters (0.8, 0.8). Action 0 includes a directed cycle through every state. For environment $i=10,\ldots,19$, the model seed is $300000+i$. The C++ `mt19937_64` streams use $700000+i$ for walks and $830000+i$ for action tie priorities. The experience-based methods share random trajectories of 20 transitions, with uniform starts and actions. VI, VI\* and MaxP receive the exact transition model.
 
 | Method | Policy at a checkpoint | Budgets per environment |
 | --- | --- | --- |
 | ECM | Each departure from the current state votes for its action once if the goal appears later in the same trajectory. Multiple later visits to the goal count once per departure. | 30 trajectory counts |
-| ECM\* | Initialize distances from mean first-future-visit delays. Propagate distances through observed outcomes in half-step units, including a unit step cost. Use the first action to win six consecutive rounds, or the action at round 100. | 30 trajectory counts |
+| ECM\* | Initialize distances from mean first-future-visit delays. Propagate distances through observed outcomes in half-step units, including a unit step cost. Select the first action to win six consecutive rounds. If no action has done so by round 23, select the winner of that round. | 30 trajectory counts |
 | TD-SR | Start with zero successor estimates and update the current row after each transition, with learning rate 0.1 and discount 0.95. | 33 trajectory counts |
 | MC-SR | Average discounted future visits over every departure from each observed state. Include the current visit and use discount 0.95. Both SR methods select actions using the fitted one-step probabilities. | 33 trajectory counts |
 | Q | Update costs for all nonterminal goals in chronological order. Initial costs are 30 off the goal and zero at it. | 33 trajectory counts |
@@ -57,11 +59,13 @@ The [benchmark](Figure6AB_S2_S3_S10-S13.ipynb) tests nine methods in ten 1,000-s
 | VI\* | Compute steps saved relative to the horizon. Omit zero terms and products by one. Skip actions whose best possible outcome is strictly dominated, retaining near ties. | Same horizons as VI |
 | MaxP | Maximize the product of transition probabilities discounted by 0.8 per edge. Use all discovered route scores, including tentative ones. Average over the possible outcomes of the first action. | 30 counts of settled pairs, from 0 to 999,000 |
 
+**Action selection (Supplementary Information, Section J).** With full parallelization, each method must select an action within 50 sequential computational steps. ECM\* takes three steps to initialize distances and two per propagation round, one for the action scores and one for winner-take-all selection. It can therefore use at most 23 rounds per action ($3 + 2 \times 23 = 49$ steps). At each exploration budget, `benchmark/ecm_decision_depth.csv` summarizes the first decision over all 999,000 distinct ordered start–goal pairs in each of ten environments. The 100-transition horizon applies to the whole rollout.
+
 **Cost accounting.** The axes count learning and preprocessing before the goal is given. Planning, policy extraction, comparisons, integer bookkeeping and evaluation are excluded. Each ECM trajectory stores 20 state–action words and one final state. The same row represents all 20 overlapping episodes. Each logical write counts as one MAC equivalent and zero FLOPs. The other methods use two FLOPs per MAC equivalent. Zero settled pairs in MaxP still costs 6,000 multiplications. These accounting conventions do not estimate runtime or energy.
 
 The cost cell combines formulas with per-environment event counts. For instance, Q costs four FLOPs per nonterminal goal and transition. Q\* counts nonzero updates, target refreshes, savings from shared updates and changes in learning rate. Its policy replay uses independent goal blocks. The optional audit regenerates the data-dependent counters, including those for the cached implementation. It compares Q\* actions at each budget with the replay and reconstructs both axes for all 244 points.
 
-**Additional checks in Appendix J.** At 10,000 trajectories, the notebook compares immediate and deferred Q\* target refreshes, charging for the final update of any remaining stale targets. For VI, it measures the fraction of exact zeros at horizons one through seven. It then accounts for savings in the order of the horizon shift, skipping zeros, omitting products by one and pruning dominated actions. The source archive includes these checks in `benchmark/q_refresh.csv`, `benchmark/vi_by_graph.csv` and `benchmark/vi_horizons.csv`.
+**Additional checks on operation counts.** At 10,000 trajectories, the notebook compares immediate and deferred Q\* target refreshes, charging for the final update of any remaining stale targets. For VI, it measures the fraction of exact zeros at horizons one through seven. It then accounts for savings in the order of the horizon shift, skipping zeros, omitting products by one and pruning dominated actions. The source archive includes these checks in `benchmark/q_refresh.csv`, `benchmark/vi_by_graph.csv` and `benchmark/vi_horizons.csv`.
 
 **Matched evaluation.** Each policy is tested from every distinct ordered start–goal pair. At step $t$ (zero-based), the random draw depends on the environment, start, goal, repeat and $t$, and is shared across methods and budgets. Reaching the goal by transition 100 counts as success. A timeout costs 100 steps. Each of the 24,400 rows of `benchmark/rollouts.csv` in the source archive gives the summed path lengths and arrivals across 999,000 pairs.
 
