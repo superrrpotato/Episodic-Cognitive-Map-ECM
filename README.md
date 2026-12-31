@@ -4,9 +4,9 @@ How can an agent choose an action for a new goal by recalling earlier episodes? 
 
 **[Start with Figure 4](Figure4.ipynb)** · [Methods and seeds](METHODS.md) · [Panel index](panel_index.csv) · [Source data](Source_Data.zip)
 
-The 14 self-contained notebooks cover 67 experimental panels. Each notebook includes its plots, simulation code and any compiled kernels it uses. Choose **Restart Kernel and Run All Cells** to regenerate the results. No other notebooks or downloaded datasets are required.
+The 14 self-contained notebooks cover 61 panels in the paper and six panels from an additional experiment with blocked nodes. Each notebook includes its plots, simulation code and any compiled kernels it uses. Choose **Restart Kernel and Run All Cells** to regenerate the results. No other notebooks or downloaded datasets are required.
 
-The [nine-method benchmark](Figure6AB_S2_S3_S10-S13.ipynb) generates Figure 6A–B and the related supplementary figures from one set of policies. [Figure 5C–F](Figure5CDE.ipynb) measures how closely ECM approaches the optimal mean path length on 100-state MDPs and shows how safety gating changes routes in a 12-state example.
+The [nine-method benchmark](Figure6AB_S2_S3_S9-S12.ipynb) generates Figure 6A–B and the related supplementary figures from one set of policies. Figures S9–S12 compare the two variants of ECM, SR, Q and VI, respectively. The plots use SR for TD-SR and SR\* for MC-SR. [Figure 5C–F](Figure5CDEF.ipynb) measures how closely ECM approaches the optimal mean path length on 100-state MDPs and shows how safety gating changes routes in a 12-state example.
 
 ## Find an experiment
 
@@ -15,8 +15,8 @@ The [nine-method benchmark](Figure6AB_S2_S3_S10-S13.ipynb) generates Figure 6A�
 | 2A–D | [Graph representations and navigation](Figure2.ipynb) | Base · CPU | 36 s |
 | 3A–C | [Recursive self-improvement](Figure3.ipynb) | Base · CPU, C++17 | 1 min 48 s |
 | 4B–C, E–H, J–K | [Context-dependent recall and detours](Figure4.ipynb) | Base · CPU | 5 s |
-| 5C–F | [ECM performance and risk-sensitive routes](Figure5CDE.ipynb) | GPU · PyTorch, CPU | 48 s |
-| 6A–B, S2A–D, S3A–D, S10–S13 | [Performance and computational cost](Figure6AB_S2_S3_S10-S13.ipynb) | Base · CPU, C++17 | See notebook |
+| 5C–F | [ECM performance and risk-sensitive routes](Figure5CDEF.ipynb) | GPU · PyTorch, CPU | 48 s |
+| 6A–B, S2A–D, S3A–D, S9–S12 | [Performance and computational cost](Figure6AB_S2_S3_S9-S12.ipynb) | Base · CPU, C++17 | See notebook |
 | 6C | [Safety modulation](Figure6C.ipynb) | Safety · CPU, Numba | 2 min 4 s |
 | 6D | [Removing first-action support](Figure6D.ipynb) | Safety · CPU, Numba | 2 min 9 s |
 | S1A–D | [Directed graphs](FigureS1.ipynb) | Base · CPU | 20 s |
@@ -25,7 +25,7 @@ The [nine-method benchmark](Figure6AB_S2_S3_S10-S13.ipynb) generates Figure 6A�
 | S6A–B | [ECM and CML across graph sizes](FigureS6.ipynb) | GPU · PyTorch | 23 min 13 s |
 | S7A–C | [Continuous mazes](FigureS7.ipynb) | GPU · CPU, C++17 and CUDA | 2 min 51 s for A–C |
 | S8 | [Episode count versus graph size](FigureS8.ipynb) | GPU · CUDA, GNU C++17 | 2 min 46 s |
-| S9A–F | [Transfer with blocked nodes](FigureS9.ipynb) | Base · CPU, C++17 | 4 min 13 s |
+| Additional A–F | [Transfer with blocked nodes](BlockedNodes.ipynb) | Base · CPU, C++17 | 4 min 13 s |
 
 Times are rounded wall-clock measurements from full runs, including plotting. Some experiments ran concurrently. They are indicative only. The table excludes hand-drawn schematics, presentation annotations and the qualitative comparison table.
 
@@ -60,7 +60,7 @@ Start JupyterLab in the base environment. The two additional kernels below are s
 
 ### CPU simulations with compiled code
 
-Figures 3, 6A–B, S7 (noise comparison) and S9 compile their inline C++17 sources with `c++`. The macOS runs used Apple Clang 17.0.0. To select another compiler, set `CXX` before starting JupyterLab. Set `RSI_WORKERS`, `ECM_WORKERS` or `BLOCKING_WORKERS` to limit parallel jobs in Figures 3, 6A–B or S9, respectively. The benchmark and S9 each need a little-endian machine and about 3 GB of free storage per run.
+Figures 3, 6A–B, S7 (noise comparison) and the blocked-node experiment compile their inline C++17 sources with `c++`. The macOS runs used Apple Clang 17.0.0. To select another compiler, set `CXX` before starting JupyterLab. Set `RSI_WORKERS`, `ECM_WORKERS` or `BLOCKING_WORKERS` to limit parallel jobs in Figure 3, Figure 6A–B or the blocked-node experiment, respectively. The benchmark and the blocked-node experiment each need a little-endian machine and about 3 GB of free storage per run.
 
 The benchmark evaluates 2,440 policies, each on ten repeats of 999,000 distinct ordered start–goal pairs. To check the learning and preprocessing costs independently, run the optional counter audit at the end of the notebook. It retrains Q\* with cached targets and verifies the selected actions against the saved policies.
 
@@ -89,29 +89,29 @@ python3.10 -m venv .venv-gpu
 
 Each run creates a new `outputs/<notebook name>/run-*/` directory. Rerunning leaves earlier directories intact. Panel directories contain CSV tables. The benchmark saves the PDF and PNG for each group of related panels at the run root and stores rollout totals, intermediate policy tables and generated sources in `data/`. Other notebooks save the plots with their panel tables.
 
-[Source_Data.zip](Source_Data.zip) contains a guide and one CSV per figure for Figures 2–6 and S1–S13. Filter `panel_id` for the panel and `table_id` for the measurement or supporting table. The `benchmark/` folder holds 24,400 rollout totals, 244 summaries and 2,570 operation counts. Its `ecm_decision_depth.csv` reports the number of rounds and sequential steps used by ECM\* at all 30 exploration budgets (Supplementary Information, Section J). The `planning_noise/` folder contains the additional CPU experiment in Figure S7, including 22,000 trials. The notebooks never read this archive.
+[Source_Data.zip](Source_Data.zip) contains a guide and one CSV per figure for Figures 2–6 and S1–S12, plus `BlockedNodes.csv` for the additional experiment. Filter `panel_id` for the panel and `table_id` for the measurement or supporting table. The `benchmark/` folder holds 24,400 rollout totals, 244 summaries and 2,570 operation counts. Its `ecm_decision_depth.csv` reports the number of rounds and sequential steps used by ECM\* at all 30 exploration budgets (Supplementary Information, Section J). The `planning_noise/` folder contains the additional CPU experiment in Figure S7, including 22,000 trials. The notebooks never read this archive.
 
 - Figure 2 uses one connected graph for all four panels. Seven links joining components were inferred from the earlier curves because the original choices were unrecorded. C and D use the Methods settings and the unshifted shortest-path mean of 4.77576.
 - Figure 4 retains five explicitly specified example walks. The routes are computed by voting.
 - Figure 5C saves the 16 plotted means in `Fig5C.csv` and all 160 measurements in `Fig5C_runs.csv`. The notebook also packages the plots and tables for C–F in `Figure5C-F.zip`.
-- In Figure 5D the simulation reaches 7.5% per-visit risk at state 8. The earlier illustration labelled the maximum as 1%. In S5C the original illustration shares 194 of 196 edges with the measured graph. The notebook draws the measured graph.
+- In Figure 5D the simulation reaches 7.5% per-visit risk at state 8. The illustration labels the maximum as 1%. In S5C the original illustration shares 194 of 196 edges with the measured graph. The notebook draws the measured graph.
 - Each action must be selected within 50 sequential computational steps under full parallelization. ECM\* uses at most 23 propagation rounds per decision (49 steps). After one million trajectories per environment, it averages 11.83 rounds or 26.66 steps per decision.
 - VI and VI\* checkpoints count planning horizons. MaxP counts settled ordered pairs. ECM, SR and Q-learning variants count 20-transition walks. The horizontal axes measure learning or preprocessing before the goal is given. One logical ECM write counts as one MAC equivalent and zero FLOPs.
-- In S1C–D the horizontal Dijkstra reference averages over all reachable ordered pairs, while ECM lengths use pairs solved unaided within 64 moves. The tables also report success rates and shortest paths on the same solved pairs for direct comparisons. S7C uses the first 100 evaluation pairs per maze. Its random fallback for a zero heading now has an explicit seed.
+- In S1C–D the horizontal Dijkstra reference averages over all reachable ordered pairs, while ECM lengths use pairs solved unaided within 64 moves. The tables also report success rates and shortest paths on the same solved pairs for direct comparisons. S7C shows examples from Mazes 16 and 10. The source data retain all 100 evaluation pairs per maze. A separate seed controls the fallback for a zero heading.
 
 The [methods](METHODS.md) give the sampling protocols, seeds, failure penalties, denominators and uncertainty estimates. Device-specific random streams, floating-point ties and library versions can change individual trials. Each printed run directory contains the measurements for that execution.
 
 ### Comparison with the manuscript
 
-The plots and source data in this revision were generated together. The benchmark comparison uses the current manuscript data. S6, S7C and S9 compare with earlier runs at matching graph sizes or test conditions. The values in the notebooks have no post hoc curve shifts.
+The plots and source data in this revision were generated together. The benchmark comparison uses the current manuscript data. S6, S7C and the blocked-node experiment compare with earlier runs at matching graph sizes or test conditions. The values in the notebooks have no post hoc curve shifts.
 
 | Panels | Comparison |
 | --- | --- |
 | 5C | All 16 means and sample SDs match the curve in the manuscript. After one million episodes per MDP, ECM averaged 16.21 steps against an optimum of 14.92. |
-| 6A–B, S2–S3, S10–S13 | All 24,400 integer rollout records match the manuscript experiment. Across 244 checkpoints, averaging ten repeats changed the mean length by at most 0.0227 steps relative to using the first repeat. |
+| 6A–B, S2–S3, S9–S12 | All 24,400 integer rollout records match the manuscript experiment. Across 244 checkpoints, averaging ten repeats changed the mean length by at most 0.0227 steps relative to using the first repeat. |
 | S6A–B | ECM results matched. CML means changed by up to 2.222 percentage points in excess length and 0.166 percentage points in success. |
 | S7C | Both runs solved 1,979 of 2,000 pairs. The mean ECM length on successful trials changed from 4.4526 to 4.4464. |
-| S9 | ECM results matched. The largest change in the mean SF-GPI length was less than 0.00011 steps. |
+| Blocked nodes | ECM results matched. The largest change in the mean SF-GPI length was less than 0.00011 steps. |
 
 ## Cite and report issues
 

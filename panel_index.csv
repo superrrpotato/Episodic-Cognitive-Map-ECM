@@ -14,26 +14,26 @@ Fig4G,Route in context A,Figure4.ipynb,base,Figure_4.csv,Fig4G/Fig4G.csv
 Fig4H,Route in context B,Figure4.ipynb,base,Figure_4.csv,Fig4H/Fig4H.csv
 Fig4J,Route from node 6 before blocking,Figure4.ipynb,base,Figure_4.csv,Fig4J/Fig4J.csv
 Fig4K,Route after blocking node 11,Figure4.ipynb,base,Figure_4.csv,Fig4K/Fig4K.csv
-Fig5C,ECM path length and the value iteration optimum on 100-state MDPs,Figure5CDE.ipynb,gpu,Figure_5.csv,Fig5C/Fig5C.csv
-Fig5D,Risk in the 12-state environment,Figure5CDE.ipynb,gpu,Figure_5.csv,Fig5D/Fig5D.csv
-Fig5E,Most frequent paths without gating,Figure5CDE.ipynb,gpu,Figure_5.csv,Fig5E/Fig5E.csv
-Fig5F,Most frequent paths with safety gating,Figure5CDE.ipynb,gpu,Figure_5.csv,Fig5F/Fig5F.csv
-Fig6A,Mean path length versus MAC equivalents,Figure6AB_S2_S3_S10-S13.ipynb,base,Figure_6.csv,Fig6A/Fig6A.csv
-Fig6B,Mean path length versus FLOPs,Figure6AB_S2_S3_S10-S13.ipynb,base,Figure_6.csv,Fig6B/Fig6B.csv
+Fig5C,ECM path length and the value iteration optimum on 100-state MDPs,Figure5CDEF.ipynb,gpu,Figure_5.csv,Fig5C/Fig5C.csv
+Fig5D,Risk in the 12-state environment,Figure5CDEF.ipynb,gpu,Figure_5.csv,Fig5D/Fig5D.csv
+Fig5E,Most frequent paths without gating,Figure5CDEF.ipynb,gpu,Figure_5.csv,Fig5E/Fig5E.csv
+Fig5F,Most frequent paths with safety gating,Figure5CDEF.ipynb,gpu,Figure_5.csv,Fig5F/Fig5F.csv
+Fig6A,Mean path length versus MAC equivalents,Figure6AB_S2_S3_S9-S12.ipynb,base,Figure_6.csv,Fig6A/Fig6A.csv
+Fig6B,Mean path length versus FLOPs,Figure6AB_S2_S3_S9-S12.ipynb,base,Figure_6.csv,Fig6B/Fig6B.csv
 Fig6C,Safety modulation and accident probability,Figure6C.ipynb,safety,Figure_6.csv,Fig6C/Fig6C.csv
 Fig6D,Removing support for the first action,Figure6D.ipynb,safety,Figure_6.csv,Fig6D/Fig6D.csv
 FigS1A,Directed graph,FigureS1.ipynb,base,Figure_S1.csv,FigS1A/FigS1A.csv
 FigS1B,Forward and reverse paths,FigureS1.ipynb,base,Figure_S1.csv,FigS1B/FigS1B.csv
 FigS1C,Training trajectories per node,FigureS1.ipynb,base,Figure_S1.csv,FigS1C/FigS1C.csv
 FigS1D,Maximum number of states per trajectory,FigureS1.ipynb,base,Figure_S1.csv,FigS1D/FigS1D.csv
-FigS2A,Success versus MAC equivalents for standard methods,Figure6AB_S2_S3_S10-S13.ipynb,base,Figure_S2.csv,FigS2A/FigS2A.csv
-FigS2B,Success versus MAC equivalents for optimized methods and MaxP,Figure6AB_S2_S3_S10-S13.ipynb,base,Figure_S2.csv,FigS2B/FigS2B.csv
-FigS2C,Success versus FLOPs for standard methods,Figure6AB_S2_S3_S10-S13.ipynb,base,Figure_S2.csv,FigS2C/FigS2C.csv
-FigS2D,Success versus FLOPs for optimized methods and MaxP,Figure6AB_S2_S3_S10-S13.ipynb,base,Figure_S2.csv,FigS2D/FigS2D.csv
-FigS3A,Ten-rollout mean length versus MAC equivalents for standard methods,Figure6AB_S2_S3_S10-S13.ipynb,base,Figure_S3.csv,FigS3A/FigS3A.csv
-FigS3B,Ten-rollout mean length versus MAC equivalents for optimized methods and MaxP,Figure6AB_S2_S3_S10-S13.ipynb,base,Figure_S3.csv,FigS3B/FigS3B.csv
-FigS3C,Rollout variability versus MAC equivalents for standard methods,Figure6AB_S2_S3_S10-S13.ipynb,base,Figure_S3.csv,FigS3C/FigS3C.csv
-FigS3D,Rollout variability versus MAC equivalents for optimized methods and MaxP,Figure6AB_S2_S3_S10-S13.ipynb,base,Figure_S3.csv,FigS3D/FigS3D.csv
+FigS2A,Success versus MAC equivalents for standard methods,Figure6AB_S2_S3_S9-S12.ipynb,base,Figure_S2.csv,FigS2A/FigS2A.csv
+FigS2B,Success versus MAC equivalents for optimized methods and MaxP,Figure6AB_S2_S3_S9-S12.ipynb,base,Figure_S2.csv,FigS2B/FigS2B.csv
+FigS2C,Success versus FLOPs for standard methods,Figure6AB_S2_S3_S9-S12.ipynb,base,Figure_S2.csv,FigS2C/FigS2C.csv
+FigS2D,Success versus FLOPs for optimized methods and MaxP,Figure6AB_S2_S3_S9-S12.ipynb,base,Figure_S2.csv,FigS2D/FigS2D.csv
+FigS3A,Ten-rollout mean length versus MAC equivalents for standard methods,Figure6AB_S2_S3_S9-S12.ipynb,base,Figure_S3.csv,FigS3A/FigS3A.csv
+FigS3B,Ten-rollout mean length versus MAC equivalents for optimized methods and MaxP,Figure6AB_S2_S3_S9-S12.ipynb,base,Figure_S3.csv,FigS3B/FigS3B.csv
+FigS3C,Rollout variability versus MAC equivalents for standard methods,Figure6AB_S2_S3_S9-S12.ipynb,base,Figure_S3.csv,FigS3C/FigS3C.csv
+FigS3D,Rollout variability versus MAC equivalents for optimized methods and MaxP,Figure6AB_S2_S3_S9-S12.ipynb,base,Figure_S3.csv,FigS3D/FigS3D.csv
 FigS4A,Five random walks,FigureS4.ipynb,base,Figure_S4.csv,FigS4A/FigS4A.csv
 FigS4B,Path to the first target,FigureS4.ipynb,base,Figure_S4.csv,FigS4B/FigS4B.csv
 FigS4C,Continuation to a second target,FigureS4.ipynb,base,Figure_S4.csv,FigS4C/FigS4C.csv
@@ -48,21 +48,21 @@ FigS5G,Grid maze,FigureS5.ipynb,gpu,Figure_S5.csv,FigS5G/FigS5G.csv
 FigS5H,Barbell with a corridor,FigureS5.ipynb,gpu,Figure_S5.csv,FigS5H/FigS5H.csv
 FigS6A,Excess path length over Dijkstra,FigureS6.ipynb,gpu,Figure_S6.csv,FigS6A/FigS6A.csv
 FigS6B,Navigation success rate,FigureS6.ipynb,gpu,Figure_S6.csv,FigS6B/FigS6B.csv
-FigS7A,Exploration in Maze 1,FigureS7.ipynb,gpu,Figure_S7.csv,FigS7A/FigS7A.csv
-FigS7B,Place-cell responses to the red walk,FigureS7.ipynb,gpu,Figure_S7.csv,FigS7B/FigS7B.csv
-FigS7C,Navigation across twenty mazes,FigureS7.ipynb,gpu,Figure_S7.csv,FigS7C/FigS7C.csv
+FigS7A,Exploration walks,FigureS7.ipynb,gpu,Figure_S7.csv,FigS7A/FigS7A.csv
+FigS7B,One stored episode,FigureS7.ipynb,gpu,Figure_S7.csv,FigS7B/FigS7B.csv
+FigS7C,Navigation in Mazes 16 and 10,FigureS7.ipynb,gpu,Figure_S7.csv,FigS7C/FigS7C.csv
 FigS8,Episodes needed to approach Dijkstra performance,FigureS8.ipynb,gpu,Figure_S8.csv,FigS8/FigS8.csv
-FigS9A,ECM with all nodes open,FigureS9.ipynb,base,Figure_S9.csv,FigS9A/FigS9A.csv
-FigS9B,SF-GPI with all nodes open,FigureS9.ipynb,base,Figure_S9.csv,FigS9B/FigS9B.csv
-FigS9C,ECM with five blocked nodes,FigureS9.ipynb,base,Figure_S9.csv,FigS9C/FigS9C.csv
-FigS9D,SF-GPI with five blocked nodes,FigureS9.ipynb,base,Figure_S9.csv,FigS9D/FigS9D.csv
-FigS9E,ECM with ten blocked nodes,FigureS9.ipynb,base,Figure_S9.csv,FigS9E/FigS9E.csv
-FigS9F,SF-GPI with ten blocked nodes,FigureS9.ipynb,base,Figure_S9.csv,FigS9F/FigS9F.csv
-FigS10A,ECM and ECM* by MAC equivalents,Figure6AB_S2_S3_S10-S13.ipynb,base,Figure_S10.csv,FigS10A/FigS10A.csv
-FigS10B,ECM and ECM* by FLOPs,Figure6AB_S2_S3_S10-S13.ipynb,base,Figure_S10.csv,FigS10B/FigS10B.csv
-FigS11A,TD-SR and MC-SR by MAC equivalents,Figure6AB_S2_S3_S10-S13.ipynb,base,Figure_S11.csv,FigS11A/FigS11A.csv
-FigS11B,TD-SR and MC-SR by FLOPs,Figure6AB_S2_S3_S10-S13.ipynb,base,Figure_S11.csv,FigS11B/FigS11B.csv
-FigS12A,Q-learning and Q* by MAC equivalents,Figure6AB_S2_S3_S10-S13.ipynb,base,Figure_S12.csv,FigS12A/FigS12A.csv
-FigS12B,Q-learning and Q* by FLOPs,Figure6AB_S2_S3_S10-S13.ipynb,base,Figure_S12.csv,FigS12B/FigS12B.csv
-FigS13A,VI and VI* by MAC equivalents,Figure6AB_S2_S3_S10-S13.ipynb,base,Figure_S13.csv,FigS13A/FigS13A.csv
-FigS13B,VI and VI* by FLOPs,Figure6AB_S2_S3_S10-S13.ipynb,base,Figure_S13.csv,FigS13B/FigS13B.csv
+FigS9A,ECM and ECM* by MAC equivalents,Figure6AB_S2_S3_S9-S12.ipynb,base,Figure_S9.csv,FigS9A/FigS9A.csv
+FigS9B,ECM and ECM* by FLOPs,Figure6AB_S2_S3_S9-S12.ipynb,base,Figure_S9.csv,FigS9B/FigS9B.csv
+FigS10A,SR and SR* by MAC equivalents,Figure6AB_S2_S3_S9-S12.ipynb,base,Figure_S10.csv,FigS10A/FigS10A.csv
+FigS10B,SR and SR* by FLOPs,Figure6AB_S2_S3_S9-S12.ipynb,base,Figure_S10.csv,FigS10B/FigS10B.csv
+FigS11A,Q and Q* by MAC equivalents,Figure6AB_S2_S3_S9-S12.ipynb,base,Figure_S11.csv,FigS11A/FigS11A.csv
+FigS11B,Q and Q* by FLOPs,Figure6AB_S2_S3_S9-S12.ipynb,base,Figure_S11.csv,FigS11B/FigS11B.csv
+FigS12A,VI and VI* by MAC equivalents,Figure6AB_S2_S3_S9-S12.ipynb,base,Figure_S12.csv,FigS12A/FigS12A.csv
+FigS12B,VI and VI* by FLOPs,Figure6AB_S2_S3_S9-S12.ipynb,base,Figure_S12.csv,FigS12B/FigS12B.csv
+BlockedNodesA,ECM with all nodes open,BlockedNodes.ipynb,base,BlockedNodes.csv,BlockedNodesA/BlockedNodesA.csv
+BlockedNodesB,SF-GPI with all nodes open,BlockedNodes.ipynb,base,BlockedNodes.csv,BlockedNodesB/BlockedNodesB.csv
+BlockedNodesC,ECM with five blocked nodes,BlockedNodes.ipynb,base,BlockedNodes.csv,BlockedNodesC/BlockedNodesC.csv
+BlockedNodesD,SF-GPI with five blocked nodes,BlockedNodes.ipynb,base,BlockedNodes.csv,BlockedNodesD/BlockedNodesD.csv
+BlockedNodesE,ECM with ten blocked nodes,BlockedNodes.ipynb,base,BlockedNodes.csv,BlockedNodesE/BlockedNodesE.csv
+BlockedNodesF,SF-GPI with ten blocked nodes,BlockedNodes.ipynb,base,BlockedNodes.csv,BlockedNodesF/BlockedNodesF.csv

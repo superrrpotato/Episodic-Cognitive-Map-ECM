@@ -1,4 +1,4 @@
-# CPython 3.10.18. Base environment for Figures 2, 3, 4, 6A-B, S1-S4 and S9-S13.
+# CPython 3.10.18. Base environment for Figures 2, 3, 4, 6A-B, S1-S4, S9-S12 and the blocked-node experiment.
 # For the Numba safety experiments see requirements-safety.txt.
 # For the Linux CUDA kernel including Figure 5C-F and accelerated S5 see requirements-gpu.txt.
 numpy==2.2.6

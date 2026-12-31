@@ -41,11 +41,11 @@ The 12-node example uses 20 walks of four distinct states. The sampler uses seed
 
 E and G retain the ten context A episodes. F and H retain the ten context B episodes. G and H navigate from 1 to 2. J and K navigate from 6 to 2 with all 20 memories or the 11 that omit node 11, respectively. In K the projection retains the zero feature column of the blocked state and the drawing omits that state and its edges. Ties follow the listed action order.
 
-## Figures 6A–B, S2–S3 and S10–S13 · Performance and computational cost
+## Figures 6A–B, S2–S3 and S9–S12 · Performance and computational cost
 
-The repository uses S10–S13 for the four comparisons numbered S9–S12 in Supplementary Information, Section I. The ECM and ECM\* comparison is saved as `FigS10`.
+The figures label temporal-difference successor representation as SR and its Monte Carlo variant as SR\*. The underlying tables retain the method identifiers TD-SR and MC-SR.
 
-The [benchmark](Figure6AB_S2_S3_S10-S13.ipynb) tests nine methods in ten 1,000-state Markov decision processes. Each of three actions has two distinct non-self outcomes, with probabilities drawn from a Dirichlet distribution with parameters (0.8, 0.8). Action 0 includes a directed cycle through every state. For environment $i=10,\ldots,19$, the model seed is $300000+i$. The C++ `mt19937_64` streams use $700000+i$ for walks and $830000+i$ for action tie priorities. The experience-based methods share random trajectories of 20 transitions, with uniform starts and actions. VI, VI\* and MaxP receive the exact transition model.
+The [benchmark](Figure6AB_S2_S3_S9-S12.ipynb) tests nine methods in ten 1,000-state Markov decision processes. Each of three actions has two distinct non-self outcomes, with probabilities drawn from a Dirichlet distribution with parameters (0.8, 0.8). Action 0 includes a directed cycle through every state. For environment $i=10,\ldots,19$, the model seed is $300000+i$. The C++ `mt19937_64` streams use $700000+i$ for walks and $830000+i$ for action tie priorities. The experience-based methods share random trajectories of 20 transitions, with uniform starts and actions. VI, VI\* and MaxP receive the exact transition model.
 
 | Method | Policy at a checkpoint | Budgets per environment |
 | --- | --- | --- |
@@ -70,9 +70,9 @@ The cost cell combines formulas with per-environment event counts. For instance,
 **Matched evaluation.** Each policy is tested from every distinct ordered start–goal pair. At step $t$ (zero-based), the random draw depends on the environment, start, goal, repeat and $t$, and is shared across methods and budgets. Reaching the goal by transition 100 counts as success. A timeout costs 100 steps. Each of the 24,400 rows of `benchmark/rollouts.csv` in the source archive gives the summed path lengths and arrivals across 999,000 pairs.
 
 - **6A–B** use the first repeat, averaged over ten environments. The axes are MAC equivalents and FLOPs. Marker size denotes 100, 1,000, 10,000, 100,000 or 1,000,000 input trajectories.
-- **S2A–D** use the same repeat for success rates. A–B use MAC equivalents and C–D use FLOPs. A and C show ECM, Q, TD-SR and VI. B and D show ECM\*, Q\*, MC-SR, VI\* and MaxP.
+- **S2A–D** use the same repeat for success rates. A–B use MAC equivalents and C–D use FLOPs. A and C show ECM, Q, SR and VI. B and D show ECM\*, Q\*, SR\*, VI\* and MaxP.
 - **S3A–D** use the same method groups, with MAC equivalents throughout. A–B average all ten repeats within each environment and then average environments. C–D show the sample SD of the ten repeat means within each environment, averaged over environments. Where present, shading in these figures gives one sample SD across environment means.
-- **S10–S13** use the same first-repeat measurements as 6A–B. These rows compare ECM and ECM\*, TD-SR and MC-SR, Q and Q\*, and VI and VI\*, respectively.
+- **S9–S12** use the same first-repeat measurements as 6A–B. These rows compare ECM and ECM\*, SR and SR\*, Q and Q\*, and VI and VI\*, respectively.
 
 ## Figure 5C · Mean path length on 100-state MDPs
 
@@ -142,7 +142,7 @@ A 100 × 100 grid gives 10,000 walks per maze, each of 400 positions. Walks use 
 
 For C, each window of 50, 100, 200 or 400 positions gives one vector of maximum responses. Windows overlap by half their length. The sum of vector outer products defines the memory matrix. The planner follows the normalized gradient of log utility with readout scale 1, heading momentum 0.5 and step size 0.1. It rotates to find feasible steps and takes a clear path to the goal when available. The original random stream for the zero-heading fallback was unrecorded. A separate stream with seed $m$ resolves this case. Clearance is 0.15, arrival tolerance 0.1 and the limit 400 steps.
 
-Seed $5000+m$ selects 200 pairs of free positions at least 1.5 units apart. The panel summarizes the first 100 per maze. Both length means use ECM successes. Dijkstra's algorithm uses a visibility graph over the endpoints and corners of expanded walls. The example uses the first pair whose direct path is obstructed.
+Seed $5000+m$ selects 200 pairs of free positions at least 1.5 units apart. We evaluate the first 100 pairs per maze. Panel C shows the first obstructed pair in each of Mazes 16 and 10. Both length means use ECM successes. Dijkstra's algorithm uses a visibility graph over the endpoints and corners of expanded walls. The source data flag the two displayed trials.
 
 **Additional CPU comparison.** The last section of [Figure S7](FigureS7.ipynb) uses the same walls and first 100 evaluation pairs per maze, with newly generated CPU walks and a shared memory for all five steering rules. The two deterministic controls use one trial per pair. The three noisy conditions use three trials per pair, with seeds `971 + 100000*m + 100*r + i` for maze, repeat and pair. These 22,000 trials are separate from S7C. Length ratios use trials solved by both the tested method and its matched broad-readout control.
 
@@ -152,7 +152,7 @@ For each $N$ in 100, 200, 500, 1,000, 2,000, 5,000 and 10,000, ten Erdős–Rén
 
 Evaluation uses the normalized votes and revisit penalty of Figure 3 with fixed tie noise seeded at $20261221+N$. A failure at 100 steps costs 101. Checkpoints grow approximately geometrically by a factor of 1.1 with additional fixed checkpoints. The statistic is the first observed checkpoint up to $5N^2$ episodes with mean cost at most 1.10 times the mean shortest distance. The plotted mean and 95% percentile bootstrap interval condition on graphs that reach this criterion. Missing crossings remain missing. Seed 597 supplies 10,000 bootstrap resamples per size, preserving the draw order of the three length rules. The plot uses only the square-root rule.
 
-## Figure S9 · Transfer under changing risks and blocked nodes
+## Additional experiment · Transfer under changing risks and blocked nodes
 
 Ten 100-state MDPs have two actions, two outcomes per action and the directed-cycle construction described for Figure 6A–B. For environment $i=0$ through 9, seeds $300000+i$ and $700000+i$ generate the model and five million shared walks of 20 transitions. Child streams of `[5971221, i]` generate risk maps and tie priorities. Four training and five test maps each assign one state risk 0.003 and four states risk 0.00001 per visit. Each test draw $j$ blocks the first 0, 5 or 10 states in a permutation seeded at $970000+5i+j$. The test hazards lie outside these ten states. Entering a blocked state consumes a step and leaves the agent in place.
 
