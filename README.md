@@ -2,7 +2,7 @@
 
 How can an agent choose an action for a new goal by recalling earlier episodes? These experiments accompany *Contextual encoding of states and indices for episodic memories make goal-directed action selection flexible, transparent, and efficient* by Yukun Yang and Wolfgang Maass.
 
-**[Start with Figure 4](Figure4.ipynb)** · [Methods and seeds](METHODS.md) · [Panel index](panel_index.csv) · [Source data](Source_Data.zip)
+**[Start with Figure 4](Figure4.ipynb)** · [Figure 1 schematic](figure1.pdf) · [Methods and seeds](METHODS.md) · [Panel index](panel_index.csv) · [Source data](Source_Data.zip)
 
 The 14 self-contained notebooks cover 61 panels in the paper and six panels from an additional experiment with blocked nodes. Each notebook includes its plots, simulation code and any compiled kernels it uses. Choose **Restart Kernel and Run All Cells** to regenerate the results. No other notebooks or downloaded datasets are required.
 
@@ -18,7 +18,7 @@ The [nine-method benchmark](Figure6AB_S2_S3_S9-S12.ipynb) generates Figure 6A–
 | 5C–F | [ECM performance and risk-sensitive routes](Figure5CDEF.ipynb) | GPU · PyTorch, CPU | 41 s |
 | 6A–B, S2A–D, S3A–D, S9–S12 | [Performance and computational cost](Figure6AB_S2_S3_S9-S12.ipynb) | Base · CPU, C++17 | See notebook |
 | 6C | [Safety modulation](Figure6C.ipynb) | Safety · CPU, Numba | 2 min 4 s |
-| 6D | [Removing first-action support](Figure6D.ipynb) | Safety · CPU, Numba | 2 min 9 s |
+| 6D | [Removing episodes supporting the first action](Figure6D.ipynb) | Safety · CPU, Numba | 1 min 31 s |
 | S1A–D | [Directed graphs](FigureS1.ipynb) | Base · CPU | 20 s |
 | S4A–D | [Foraging with multiple targets](FigureS4.ipynb) | Base · CPU | 6 s |
 | S5A–H | [Eight graph topologies](FigureS5.ipynb) | GPU environment · CPU, Numba | 1 min 51 s |
@@ -91,10 +91,12 @@ Each run creates a new `outputs/<notebook name>/run-*/` directory. Rerunning lea
 
 [Source_Data.zip](Source_Data.zip) contains a guide and one CSV per figure for Figures 2–6 and S1–S12, plus `BlockedNodes.csv` for the additional experiment. Filter `panel_id` for the panel and `table_id` for the measurement or supporting table. The `benchmark/` folder holds 24,400 rollout totals, 244 summaries and 2,570 operation counts. Its `ecm_decision_depth.csv` reports the number of rounds and sequential steps used by ECM\* at all 30 exploration budgets (Supplementary Information, Section J). The `planning_noise/` folder contains the additional CPU experiment in Figure S7, including 22,000 trials. The notebooks never read this archive.
 
+- Figures 1 and 4 use the same 12-node graph with 13 edges. Node 10 is connected only to node 7.
 - Figure 2 uses one connected graph for all four panels. Seven links joining components were inferred from the earlier curves because the original choices were unrecorded. In C and D, unsuccessful trials count as 32 steps. The Dijkstra reference is the mean shortest path length of 4.77576.
 - Figure 4 retains five explicitly specified example walks. The routes are computed by voting.
 - Figure 5C saves the 16 plotted means in `Fig5C.csv` and all 160 measurements in `Fig5C_runs.csv`. The notebook also packages the plots and tables for C–F in `Figure5C-F.zip`.
-- In Figure 5D the simulation reaches 7.5% per-visit risk at state 8. The illustration labels the maximum as 1%. In S5C the original illustration shares 194 of 196 edges with the measured graph. The notebook draws the measured graph.
+- In Figure 5D, the per-visit accident probability ranges from 0% at state 3 to 7.5% at state 8.
+- In S5C the original illustration shares 194 of 196 edges with the measured graph. The notebook draws the measured graph.
 - Each action must be selected within 50 sequential computational steps under full parallelization. ECM\* uses at most 23 propagation rounds per decision (49 steps). After one million trajectories per environment, it averages 11.83 rounds or 26.66 steps per decision.
 - VI and VI\* checkpoints count planning horizons. MaxP counts settled ordered pairs. ECM, SR and Q-learning variants count 20-transition walks. The horizontal axes measure learning or preprocessing before the goal is given. One logical ECM write counts as one MAC equivalent and zero FLOPs.
 - In S1C–D the horizontal Dijkstra reference averages over all reachable ordered pairs, while ECM lengths use pairs solved unaided within 64 moves. The tables also report success rates and shortest paths on the same solved pairs for direct comparisons. S7C shows examples from Mazes 16 and 10. The source data retain all 100 evaluation pairs per maze. A separate seed controls the fallback for a zero heading.
